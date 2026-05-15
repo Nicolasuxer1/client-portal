@@ -1,0 +1,1165 @@
+{
+  "metadata": {
+    "lastUpdated": "2026-05-14",
+    "totalComponents": 27
+  },
+  "components": [
+    {
+      "id": "8238:92282",
+      "name": "Button",
+      "slug": "button",
+      "description": "Primary interaction element. Available in four variants (Filled, Outlined, Ghost, Link), six intents (Primary, Secondary, Danger, Warning, Blue, Info), four sizes (sm, md, lg, xl), and three states (default, press, disabled).",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8238-92282",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Filled",
+          "props": { "variant": "filled", "intent": "primary", "size": "md", "disabled": false },
+          "tailwindCode": "<button class=\"inline-flex items-center justify-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-colors\n  text-white bg-[var(--color-green-600)]\n  hover:bg-[var(--color-green-700)]\n  active:bg-[var(--color-green-800)]\n  disabled:bg-[var(--color-green-100)] disabled:text-[var(--color-green-300)] disabled:cursor-not-allowed\">\n  Label\n</button>"
+        },
+        {
+          "name": "Outlined",
+          "props": { "variant": "outlined", "intent": "primary", "size": "md", "disabled": false },
+          "tailwindCode": "<button class=\"inline-flex items-center justify-center gap-1 px-2 py-2 text-xs font-medium rounded-lg bg-transparent border transition-colors\n  border-[var(--color-green-600)] text-[var(--color-green-600)]\n  hover:bg-[var(--color-green-50)]\n  active:bg-[var(--color-green-100)] active:border-[var(--color-green-800)] active:text-[var(--color-green-800)]\n  disabled:border-[var(--color-green-200)] disabled:text-[var(--color-green-200)] disabled:cursor-not-allowed\">\n  Label\n</button>"
+        },
+        {
+          "name": "Ghost",
+          "props": { "variant": "ghost", "intent": "primary", "size": "md", "disabled": false },
+          "tailwindCode": "<button class=\"inline-flex items-center justify-center gap-1 px-2 py-2 text-xs font-medium rounded-lg bg-transparent transition-colors\n  text-[var(--color-green-600)]\n  hover:bg-[var(--color-green-50)]\n  active:bg-[var(--color-green-100)] active:text-[var(--color-green-800)]\n  disabled:text-[var(--color-green-300)] disabled:cursor-not-allowed\">\n  Label\n</button>"
+        },
+        {
+          "name": "Link",
+          "props": { "variant": "link", "intent": "primary", "size": "md", "disabled": false },
+          "tailwindCode": "<button class=\"inline-flex items-center justify-center gap-1 px-2 py-2 text-xs font-medium rounded transition-colors\n  text-[var(--color-green-600)]\n  hover:text-[var(--color-green-700)] hover:underline\n  active:text-[var(--color-green-800)] active:underline\n  disabled:text-[var(--color-green-300)] disabled:no-underline disabled:cursor-not-allowed\">\n  Label\n</button>"
+        }
+      ],
+      "props": [
+        { "name": "variant", "type": "enum", "options": ["filled", "outlined", "ghost", "link"], "default": "filled", "description": "Visual style — filled, outlined, ghost, or link" },
+        { "name": "intent", "type": "enum", "options": ["primary", "secondary", "danger", "warning", "blue", "info"], "default": "primary", "description": "Semantic color of the button" },
+        { "name": "size", "type": "enum", "options": ["sm", "md", "lg", "xl"], "default": "md", "description": "Button height, padding, and font size" },
+        { "name": "disabled", "type": "boolean", "default": false, "description": "Prevents user interaction and applies the disabled style" },
+        { "name": "leadingIcon", "type": "ReactNode", "default": "—", "description": "Optional icon rendered before the label" },
+        { "name": "trailingIcon", "type": "ReactNode", "default": "—", "description": "Optional icon rendered after the label" }
+      ],
+      "anatomy": ["Container", "Leading icon (optional)", "Label", "Trailing icon (optional)"],
+      "usage": {
+        "do": ["Use Filled + Primary for the main action of a view", "Use Outlined for secondary actions on the same surface", "Use Ghost for low-emphasis actions like Cancel", "Use Link for inline actions inside text or compact UI", "Match the intent color to the action's semantic meaning (Danger for destructive, Warning for caution, Info/Blue for neutral)"],
+        "dont": ["Do not stack multiple Filled + Primary buttons in the same view", "Do not use Buttons for navigation between pages — prefer links", "Do not pair Danger Filled with non-destructive actions", "Do not mix variants for actions of equal weight in the same group"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8950:102011",
+      "name": "Sidebar",
+      "slug": "sidebar",
+      "description": "Persistent left navigation for the Client Portal. Composes Sidebar-menu-option (six variants — Default/Hover/Active × Open/Close) and Profile-card (Default/Hover) plus a logo and collapse toggle. Two layouts: Open (expanded with labels) and Close (icon-only).",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8950-102011",
+      "category": "navigation",
+      "variants": [
+        {
+          "name": "Open",
+          "props": { "state": "open" },
+          "tailwindCode": "<aside class=\"flex flex-col w-[256px] h-screen bg-white border-r border-[var(--color-gray-200)]\">\n  {/* Header */}\n  <div class=\"flex items-center justify-between p-4 border-b border-[var(--color-gray-200)]\">\n    <GreenspecLogo />\n    <IconButton aria-label=\"Collapse sidebar\"><RiSidebarFoldLine size={20} /></IconButton>\n  </div>\n  {/* Menu */}\n  <nav class=\"flex flex-col gap-1 p-3 flex-1 overflow-y-auto\">\n    <SidebarItem icon={<RiDashboardLine />} label=\"Overview\" active />\n    <SidebarItem icon={<RiFolder4Line />} label=\"Projects\" />\n    <SidebarItem icon={<RiFileList3Line />} label=\"Quotes\" badge />\n    <SidebarItem icon={<RiTeamLine />} label=\"Distributors\" />\n    <SidebarItem icon={<RiSettings4Line />} label=\"Settings\" />\n  </nav>\n  {/* Profile card at bottom */}\n  <div class=\"p-3 border-t border-[var(--color-gray-200)]\">\n    <ProfileCard />\n  </div>\n</aside>"
+        },
+        {
+          "name": "Close (collapsed)",
+          "props": { "state": "close" },
+          "tailwindCode": "<aside class=\"flex flex-col w-[64px] h-screen bg-white border-r border-[var(--color-gray-200)]\">\n  <div class=\"flex items-center justify-center p-4 border-b border-[var(--color-gray-200)]\">\n    <IconButton aria-label=\"Expand sidebar\"><RiSidebarUnfoldLine size={20} /></IconButton>\n  </div>\n  <nav class=\"flex flex-col gap-1 p-3 flex-1\">\n    <SidebarItem icon={<RiDashboardLine />} active />\n    <SidebarItem icon={<RiFolder4Line />} />\n    <SidebarItem icon={<RiFileList3Line />} badge />\n    <SidebarItem icon={<RiTeamLine />} />\n    <SidebarItem icon={<RiSettings4Line />} />\n  </nav>\n  <div class=\"p-3 flex items-center justify-center border-t border-[var(--color-gray-200)]\">\n    <ProfilePhoto />\n  </div>\n</aside>"
+        }
+      ],
+      "props": [
+        { "name": "state", "type": "enum", "options": ["open", "close"], "default": "open", "description": "Whether the sidebar is expanded (with labels) or collapsed (icon-only)" },
+        { "name": "items", "type": "Array<{ key, label, icon, badge? }>", "default": "[]", "description": "Menu items rendered in order" },
+        { "name": "activeKey", "type": "string", "default": "—", "description": "Key of the currently active item" },
+        { "name": "onChange", "type": "(key: string) => void", "default": "—", "description": "Fires when the user picks a different item" },
+        { "name": "onToggle", "type": "() => void", "default": "—", "description": "Fires when the user clicks the collapse / expand button" },
+        { "name": "profile", "type": "{ name, email, avatar }", "default": "—", "description": "Information for the bottom profile card" }
+      ],
+      "anatomy": ["Container (width 256 open / 64 close, border-right gray-200)", "Header — logo + collapse toggle (icon button)", "Menu list — column of Sidebar-menu-option items, gap 4, padding 12", "Sidebar-menu-option — padding 12, gap 10, radius 8, icon 20×20, label Geist 14 Regular", "Active indicator — 3×26 rounded bar (right-side radius only) sitting outside the option, flush with the sidebar border", "Badge — 6×6 red-600 dot at top-right of the icon", "Profile card at bottom — avatar 30×30 + name (Geist 12 Regular gray-700) + email (Geist 10 Regular gray-600)"],
+      "usage": {
+        "do": ["Match the active item to the current route", "Use Badge for unread / pending items only — remove when the count is zero", "Allow users to collapse the sidebar to recover canvas space — persist the choice", "Keep the menu order stable across sessions; surface recently used items inside categories rather than at the top"],
+        "dont": ["Do not nest more than two levels deep — split into sections instead", "Do not auto-collapse the sidebar on hover; let the user toggle it explicitly", "Do not stack badges side-by-side — pick one signal per item", "Do not change the accent bar shape (3×26 with right-rounded corners) — it is the active affordance"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9048:96206",
+      "name": "Tabs",
+      "slug": "tabs",
+      "description": "Pill-style tab control for switching between related views. Three interactions per tab (default, hover, active/selected), with optional leading icon and trailing badge count.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9048-96206",
+      "category": "navigation",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "state": "default" },
+          "tailwindCode": "<button class=\"inline-flex items-center gap-2 px-2 py-2 rounded-lg bg-transparent text-sm font-medium text-[var(--color-gray-600)] transition-colors hover:bg-[var(--color-secondary-100)] hover:text-[var(--color-gray-700)]\">\n  <RiDashboardLine size={16} />\n  Tab name\n  <span class=\"inline-flex items-center justify-center min-w-[14px] h-[14px] px-1 rounded-full bg-[var(--color-secondary-200)] text-[8px] font-medium text-[var(--color-secondary-600)]\">4</span>\n</button>"
+        },
+        {
+          "name": "Hover",
+          "props": { "state": "hover" },
+          "tailwindCode": "<button class=\"... bg-[var(--color-secondary-100)] text-[var(--color-gray-700)]\">...</button>"
+        },
+        {
+          "name": "Active",
+          "props": { "state": "active" },
+          "tailwindCode": "<button class=\"inline-flex items-center gap-2 px-2 py-2 rounded-lg bg-[var(--color-green-100)] text-sm font-medium text-[var(--color-green-600)]\">\n  <RiDashboardLine size={16} class=\"text-[var(--color-green-600)]\" />\n  Tab name\n  <span class=\"inline-flex items-center justify-center min-w-[14px] h-[14px] px-1 rounded-full bg-[var(--color-green-600)] text-[8px] font-medium text-[var(--color-green-50)]\">4</span>\n</button>"
+        }
+      ],
+      "props": [
+        { "name": "tabs", "type": "Array<{ value, label, icon?, badge? }>", "default": "[]", "description": "List of tabs rendered in order" },
+        { "name": "value", "type": "string", "default": "—", "description": "Currently active tab value" },
+        { "name": "onChange", "type": "(value: string) => void", "default": "—", "description": "Fires when the user selects a tab" },
+        { "name": "showIcons", "type": "boolean", "default": true, "description": "Render leading icons on every tab" },
+        { "name": "showBadges", "type": "boolean", "default": true, "description": "Render trailing badges on every tab that has a count" }
+      ],
+      "anatomy": ["Tab list container (row, gap 20, padding 20)", "Tab — pill with padding 8, gap 8, radius 8", "Leading icon (16×16 Remix line)", "Label (Geist 14 Medium)", "Badge — 14×14 pill, padding 4, count text (Geist 8 Medium centered)"],
+      "usage": {
+        "do": ["Use for switching between 2–5 sibling views inside the same surface (Quote → Files → History)", "Keep tab labels short — one to three words", "Use icons consistently — either every tab has one or none do", "Show badges only when the count is actionable (unread, pending, errors)", "Move the active state with the same selection that drives the content panel"],
+        "dont": ["Do not use Tabs for navigation between unrelated pages — that is the Navbar's job", "Do not nest Tabs inside Tabs — use a Dropdown or Sidebar for deeper hierarchy", "Do not change the border radius (8px) — it is part of the pill affordance"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "119:737",
+      "name": "Navbar",
+      "slug": "navigation",
+      "description": "Top bar menu for the Greenspec public site. Two variants — Default (guest) shows Sign in + Book a demo, Sign in (authenticated) shows profile-aware icon actions and Book a demo. Width 1440 × 90, white background with a 1px gray-200 bottom border.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=119-737",
+      "category": "navigation",
+      "variants": [
+        {
+          "name": "Default (guest)",
+          "props": { "variant": "default", "primaryButton": true, "themeButton": true, "logo": true, "badges": true },
+          "tailwindCode": "<header class=\"w-full h-[90px] bg-white border-b border-[var(--color-gray-200)]\">\n  <div class=\"mx-auto h-full w-[1400px] flex items-center justify-between\">\n    {/* Left cluster */}\n    <div class=\"flex items-center gap-6\">\n      <GreenspecLogo />\n      <nav class=\"flex items-center gap-1\">\n        <Button variant=\"ghost\" intent=\"secondary\" size=\"lg\" trailingIcon={<RiArrowDownSLine size={20} />}>Products</Button>\n        <Button variant=\"ghost\" intent=\"secondary\" size=\"lg\" trailingIcon={<RiArrowDownSLine size={20} />}>Solutions</Button>\n      </nav>\n    </div>\n    {/* Right cluster */}\n    <div class=\"flex items-center gap-2\">\n      <div class=\"flex items-center gap-1 relative\">\n        <IconButton icon={<RiSearchLine />} />\n        <IconButton icon={<RiMoonLine />} />\n        <IconButton icon={<RiHeart3Line />} />\n        <Badge dot />\n      </div>\n      <Button variant=\"outlined\" intent=\"secondary\" size=\"lg\" leadingIcon={<RiUser3Line size={20} />}>Sign in</Button>\n      <Button variant=\"filled\" intent=\"primary\" size=\"lg\">Book a demo</Button>\n    </div>\n  </div>\n</header>"
+        },
+        {
+          "name": "Sign in (authenticated)",
+          "props": { "variant": "signed-in", "primaryButton": true, "themeButton": true, "logo": true, "badges": true, "sidebarToggle": true },
+          "tailwindCode": "<header class=\"w-full h-[90px] bg-white border-b border-[var(--color-gray-200)]\">\n  <div class=\"mx-auto h-full w-[1400px] flex items-center justify-between\">\n    <div class=\"flex items-center gap-6\">\n      <div class=\"flex items-center justify-between w-[200px]\">\n        <GreenspecLogo />\n        <IconButton icon={<RiMenuLine />} aria-label=\"Toggle sidebar\" />\n      </div>\n      <nav class=\"flex items-center gap-1\">\n        <Button variant=\"ghost\" intent=\"secondary\" size=\"lg\" trailingIcon={<RiArrowDownSLine size={20} />}>Products</Button>\n        <Button variant=\"ghost\" intent=\"secondary\" size=\"lg\" trailingIcon={<RiArrowDownSLine size={20} />}>Solutions</Button>\n      </nav>\n    </div>\n    <div class=\"flex items-center gap-2\">\n      <div class=\"flex items-center gap-1 relative\">\n        <IconButton icon={<RiSearchLine />} />\n        <IconButton icon={<RiHeart3Line />} /><Badge dot offset={111} />\n        <IconButton icon={<RiNotification3Line />} /><Badge dot offset={155} />\n        <IconButton icon={<RiMoonLine />} />\n      </div>\n      <Button variant=\"filled\" intent=\"primary\" size=\"lg\">Book a demo</Button>\n      <ProfileAvatar />\n    </div>\n  </div>\n</header>"
+        }
+      ],
+      "props": [
+        { "name": "variant", "type": "enum", "options": ["default", "signed-in"], "default": "default", "description": "Guest view (Sign in + Book a demo) vs authenticated view (profile + notifications)" },
+        { "name": "logo", "type": "boolean", "default": true, "description": "Show the Greenspec logo" },
+        { "name": "primaryButton", "type": "boolean", "default": true, "description": "Show the right-hand action button (Book a demo)" },
+        { "name": "wishListButton", "type": "boolean", "default": true, "description": "Show the wish-list icon button" },
+        { "name": "themeButton", "type": "boolean", "default": true, "description": "Show the theme toggle icon button" },
+        { "name": "languageDropdown", "type": "boolean", "default": false, "description": "Show the language picker" },
+        { "name": "badges", "type": "boolean", "default": true, "description": "Show red dot badges on wish list / notifications icon buttons" },
+        { "name": "links", "type": "Array<{ label, href, submenu? }>", "default": "[Products, Solutions]", "description": "Primary nav links rendered as ghost buttons with a chevron-down" }
+      ],
+      "anatomy": ["Logo (120×24, brand green)", "Primary nav links (ghost lg buttons, label + chevron-down)", "Icon button cluster (40×40 ghost lg, icon-only)", "Badge dot (14×14, red-600, white border, absolute top-right of icon button)", "Sign in (Outlined Secondary lg) — guest variant only", "Book a demo (Filled Primary lg) — both variants", "Profile avatar — signed-in variant only", "Sidebar toggle (ghost lg icon-only) — signed-in variant only"],
+      "usage": {
+        "do": ["Use Default for unauthenticated pages and Sign in for the Client Portal", "Keep the primary nav to 2–3 top-level items; reveal the rest in submenus", "Pair every icon-only button with an aria-label so screen readers announce the action", "Use a badge dot to flag unread notifications or items in the wish list — keep the number out of the dot, render a separate count nearby if needed", "Match the Book a demo CTA to the primary brand intent (filled green)"],
+        "dont": ["Do not show both Sign in and a profile avatar in the same bar — pick the variant matching the auth state", "Do not stack the navbar with other sticky elements that hide it on scroll", "Do not change the bar height (90px) — it is wired into page header spacing", "Do not put more than 4 icon buttons in the right cluster — split into a dropdown if needed"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8437:48515",
+      "name": "Checkbox",
+      "slug": "checkbox",
+      "description": "Selection control for binary or multiple-choice fields. Three sizes (xs, sm, md), four states (default, hover, pressed/checked, disabled), and an optional label.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8437-48515",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Unchecked",
+          "props": { "checked": false, "size": "md", "disabled": false, "label": true },
+          "tailwindCode": "<label class=\"inline-flex items-center gap-1 cursor-pointer select-none text-[var(--color-gray-600)]\">\n  <span class=\"relative inline-flex items-center justify-center w-6 h-6\">\n    <span class=\"w-5 h-5 rounded-[4px] border border-[var(--color-secondary-600)] bg-transparent transition-colors\n      group-hover:border-[var(--color-secondary-800)]\"></span>\n  </span>\n  <span class=\"text-base\">Label</span>\n</label>"
+        },
+        {
+          "name": "Checked",
+          "props": { "checked": true, "size": "md", "disabled": false, "label": true },
+          "tailwindCode": "<label class=\"inline-flex items-center gap-1 cursor-pointer select-none text-[var(--color-gray-700)]\">\n  <span class=\"relative inline-flex items-center justify-center w-6 h-6\">\n    <span class=\"w-5 h-5 rounded-[4px] bg-[var(--color-green-600)] transition-colors\"></span>\n    <svg class=\"absolute w-4 h-4 text-white\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8.5l3 3 7-7\"/></svg>\n  </span>\n  <span class=\"text-base\">Label</span>\n</label>"
+        },
+        {
+          "name": "Disabled",
+          "props": { "checked": false, "size": "md", "disabled": true, "label": true },
+          "tailwindCode": "<label class=\"inline-flex items-center gap-1 cursor-not-allowed select-none text-[var(--color-gray-400)]\">\n  <span class=\"relative inline-flex items-center justify-center w-6 h-6\">\n    <span class=\"w-5 h-5 rounded-[4px] border border-[var(--color-secondary-300)] bg-transparent\"></span>\n  </span>\n  <span class=\"text-base\">Label</span>\n</label>"
+        }
+      ],
+      "props": [
+        { "name": "checked", "type": "boolean", "default": false, "description": "Selection state" },
+        { "name": "size", "type": "enum", "options": ["xs", "sm", "md"], "default": "md", "description": "Box size — xs (13px), sm (16px), md (20px)" },
+        { "name": "disabled", "type": "boolean", "default": false, "description": "Prevents user interaction" },
+        { "name": "label", "type": "string", "default": "—", "description": "Optional text label rendered next to the box" }
+      ],
+      "anatomy": ["Hit area (24×24 in md)", "Box (20×20 in md, 4px radius)", "Check icon (visible when checked)", "Label (optional)"],
+      "usage": {
+        "do": ["Use for multi-select scenarios where multiple options can be active simultaneously", "Group related checkboxes together with a shared heading", "Always include a visible label or accessible alternative"],
+        "dont": ["Do not use for mutually exclusive options — use Radio instead", "Do not use for single binary state — use Toggle instead"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9666:109771",
+      "name": "Radio",
+      "slug": "radio",
+      "description": "Selection control for mutually exclusive options in a group. Three sizes (xs, sm, md), four states (default, hover, pressed/checked, disabled), and an optional label.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9666-109771",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Unselected",
+          "props": { "checked": false, "size": "md", "disabled": false, "label": true },
+          "tailwindCode": "<label class=\"inline-flex items-center gap-1 cursor-pointer select-none text-[var(--color-gray-600)]\">\n  <span class=\"relative inline-flex items-center justify-center w-6 h-6\">\n    <span class=\"w-5 h-5 rounded-full border border-[var(--color-secondary-600)] bg-transparent transition-colors\"></span>\n  </span>\n  <span class=\"text-base\">Label</span>\n</label>"
+        },
+        {
+          "name": "Selected",
+          "props": { "checked": true, "size": "md", "disabled": false, "label": true },
+          "tailwindCode": "<label class=\"inline-flex items-center gap-1 cursor-pointer select-none text-[var(--color-gray-700)]\">\n  <span class=\"relative inline-flex items-center justify-center w-6 h-6\">\n    <span class=\"w-5 h-5 rounded-full bg-[var(--color-green-600)] transition-colors\"></span>\n    <span class=\"absolute w-2 h-2 rounded-full bg-white\"></span>\n  </span>\n  <span class=\"text-base\">Label</span>\n</label>"
+        },
+        {
+          "name": "Disabled",
+          "props": { "checked": false, "size": "md", "disabled": true, "label": true },
+          "tailwindCode": "<label class=\"inline-flex items-center gap-1 cursor-not-allowed select-none text-[var(--color-gray-400)]\">\n  <span class=\"relative inline-flex items-center justify-center w-6 h-6\">\n    <span class=\"w-5 h-5 rounded-full border border-[var(--color-secondary-300)] bg-transparent\"></span>\n  </span>\n  <span class=\"text-base\">Label</span>\n</label>"
+        }
+      ],
+      "props": [
+        { "name": "checked", "type": "boolean", "default": false, "description": "Selection state" },
+        { "name": "size", "type": "enum", "options": ["xs", "sm", "md"], "default": "md", "description": "Circle size — xs (13px), sm (16px), md (20px)" },
+        { "name": "disabled", "type": "boolean", "default": false, "description": "Prevents user interaction" },
+        { "name": "name", "type": "string", "default": "—", "description": "Group name — radios with the same name are mutually exclusive" },
+        { "name": "label", "type": "string", "default": "—", "description": "Optional text label rendered next to the circle" }
+      ],
+      "anatomy": ["Hit area (24×24 in md)", "Circle (20×20 in md)", "Inner dot (8×8 in md, visible when selected)", "Label (optional)"],
+      "usage": {
+        "do": ["Use for mutually exclusive options in a group of 2–7", "Always include a shared group name so only one can be selected", "Pre-select a sensible default option when possible"],
+        "dont": ["Do not use for multi-select — use Checkbox", "Do not use a single Radio in isolation — it has no opposite state", "Do not use for binary on/off — use Toggle"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "293:18242",
+      "name": "Input",
+      "slug": "input",
+      "description": "Single-line text field for forms across the website and Client Portal. Three sizes (sm, md, lg), seven states (default, hover, focus, fill, success, error, block/disabled), optional leading/trailing Remix icons, label, helper text, and error or success messages.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=293-18242",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "state": "default", "size": "md", "leadingIcon": false, "trailingIcon": false },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border border-[var(--color-gray-300)] rounded-lg transition-colors\n    hover:border-[var(--color-gray-600)]\n    focus-within:border-[var(--color-brand-primary)]\">\n    <input type=\"text\" placeholder=\"Enter text\"\n      class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-700)] placeholder:text-[var(--color-gray-500)]\" />\n  </div>\n</div>"
+        },
+        {
+          "name": "With icons",
+          "props": { "state": "default", "size": "md", "leadingIcon": true, "trailingIcon": true },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border border-[var(--color-gray-300)] rounded-lg\n    focus-within:border-[var(--color-brand-primary)]\">\n    <RiUser3Line size={18} class=\"text-[var(--color-gray-700)]\" />\n    <input type=\"text\" placeholder=\"Enter text\"\n      class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-700)] placeholder:text-[var(--color-gray-500)]\" />\n    <RiEyeOffLine size={18} class=\"text-[var(--color-gray-700)]\" />\n  </div>\n</div>"
+        },
+        {
+          "name": "Success",
+          "props": { "state": "success", "size": "md", "showHelper": true },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border border-[var(--color-green-700)] rounded-lg\">\n    <input type=\"text\" value=\"valid@email.com\" readonly\n      class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-700)]\" />\n  </div>\n  <span class=\"px-1 text-[10px] text-[var(--color-green-700)]\">Looks good</span>\n</div>"
+        },
+        {
+          "name": "Error",
+          "props": { "state": "error", "size": "md", "showError": true },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border border-[var(--color-red-600)] rounded-lg\">\n    <input type=\"text\" value=\"invalid\"\n      class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-900)]\" />\n  </div>\n  <span class=\"px-1 text-[10px] text-[var(--color-red-600)]\">Required field</span>\n</div>"
+        },
+        {
+          "name": "Block (disabled)",
+          "props": { "state": "block", "size": "md" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-[var(--color-gray-50)] border border-[var(--color-gray-200)] rounded-lg cursor-not-allowed\">\n    <input type=\"text\" placeholder=\"Enter text\" disabled\n      class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-500)] placeholder:text-[var(--color-gray-500)] cursor-not-allowed\" />\n  </div>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "size", "type": "enum", "options": ["sm", "md", "lg"], "default": "md", "description": "Container padding and font size — sm (8px padding, 12px font), md (12px padding, 14px font), lg (12px padding, 16px font)" },
+        { "name": "state", "type": "enum", "options": ["default", "hover", "focus", "fill", "success", "error", "block"], "default": "default", "description": "Visual + validation state" },
+        { "name": "label", "type": "string", "default": "Label", "description": "Text label rendered above the field" },
+        { "name": "placeholder", "type": "string", "default": "Enter text", "description": "Hint text shown when empty" },
+        { "name": "leadingIcon", "type": "boolean", "default": false, "description": "Show a Remix icon at the start of the field" },
+        { "name": "trailingIcon", "type": "boolean", "default": false, "description": "Show a Remix icon at the end of the field (e.g. eye toggle for passwords)" },
+        { "name": "helperText", "type": "string", "default": "—", "description": "Optional helper text under the field" },
+        { "name": "errorText", "type": "string", "default": "—", "description": "Error message (shown when state=error)" },
+        { "name": "successText", "type": "string", "default": "—", "description": "Success message (shown when state=success)" }
+      ],
+      "anatomy": ["Label (Geist Medium)", "Input container (border + radius 8px)", "Leading icon (optional, Remix line set, 14/18/20px per size)", "Placeholder / value text", "Trailing icon (optional)", "Helper / error / success text"],
+      "usage": {
+        "do": ["Always render a visible label above the input", "Use Error state for validation feedback and pair it with an error message", "Use leading icon to communicate the field type (user, mail, lock, search)", "Use trailing icon for interactive affordances (clear, reveal password)", "Show helper text for non-error guidance (\"Must be at least 8 characters\")"],
+        "dont": ["Do not rely on placeholder as the only label", "Do not stack error + helper text simultaneously — pick one per state", "Do not use Success state for neutral content; reserve it for validated, positive feedback", "Do not change the border radius — it is fixed at 8px"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9780:18881",
+      "name": "Upload",
+      "slug": "upload",
+      "description": "Drag-and-drop file upload zone with click-to-browse fallback. Three states: Default, Hover (mouse over), Drop (file dragged over the zone). Pairs with the File card component to show uploaded files.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9780-18881",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "state": "default" },
+          "tailwindCode": "<label class=\"flex flex-col items-center justify-center gap-2 py-8 px-0 w-[495px] rounded-xl bg-white border border-dashed border-[var(--color-gray-400)] cursor-pointer transition-colors hover:bg-[var(--color-background-2)]\">\n  <span class=\"inline-flex items-center justify-center p-2 rounded-xl bg-[var(--color-gray-100)]\">\n    <RiUploadLine size={18} class=\"text-[var(--color-green-600)]\" />\n  </span>\n  <span class=\"text-sm font-medium text-[var(--color-gray-900)]\">Drag and drop or Browse to Upload</span>\n  <span class=\"text-xs text-[var(--color-gray-600)]\">\n    <strong class=\"font-medium\">Supported formats:</strong> .pdf, .xls, .xlsx   <strong class=\"font-medium\">Max:</strong> 5MB\n  </span>\n  <input type=\"file\" class=\"sr-only\" multiple accept=\".pdf,.xls,.xlsx\" />\n</label>"
+        },
+        {
+          "name": "Hover",
+          "props": { "state": "hover" },
+          "tailwindCode": "<label class=\"flex flex-col items-center justify-center gap-2 py-8 w-[495px] rounded-xl bg-[var(--color-background-2)] border border-dashed border-[var(--color-gray-400)] cursor-pointer\">\n  ... same content as Default\n</label>"
+        },
+        {
+          "name": "Drop",
+          "props": { "state": "drop" },
+          "tailwindCode": "<label class=\"flex flex-col items-center justify-center gap-2 py-8 w-[495px] rounded-xl bg-[var(--color-green-50)] border border-dashed border-[var(--color-green-600)] cursor-copy\">\n  <span class=\"text-sm font-medium text-[var(--color-green-700)]\">Drop your files here</span>\n</label>"
+        }
+      ],
+      "props": [
+        { "name": "state", "type": "enum", "options": ["default", "hover", "drop"], "default": "default", "description": "Internally derived from drag-over events; rarely set manually" },
+        { "name": "accept", "type": "string", "default": ".pdf,.xls,.xlsx", "description": "Accepted MIME types or extensions" },
+        { "name": "multiple", "type": "boolean", "default": true, "description": "Allow multiple files in one drop" },
+        { "name": "maxSize", "type": "string", "default": "5MB", "description": "Maximum file size, communicated in the helper text" },
+        { "name": "onFiles", "type": "(files: File[]) => void", "default": "—", "description": "Fires when files are dropped or selected via the file picker" }
+      ],
+      "anatomy": ["Container (dashed border, radius 12px, padding 32px 0)", "Upload icon container (gray-100 bg, padding 8, radius 12, RiUploadLine in green-600)", "Primary instruction text", "File format + size helper text", "Hidden native file input"],
+      "usage": {
+        "do": ["Always state the supported file formats and the maximum size", "Pair with File card to surface upload progress and outcome", "Make the entire zone clickable (label wraps a hidden input)", "Show the Drop state only while a file is being dragged over the zone"],
+        "dont": ["Do not hide the file size limit in tooltips", "Do not omit a fallback Browse button — drag-and-drop alone is not accessible", "Do not change the dashed border style", "Do not allow files of unsupported types — reject them before they reach the card"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9780:25058",
+      "name": "File detail",
+      "slug": "file-detail",
+      "description": "Composite upload panel that pairs an Upload zone with a list of File cards and Cancel/Upload action buttons. Used in modals or side panels where the user uploads one or more files in a focused flow.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9780-25058",
+      "category": "data-display",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "variant": "default" },
+          "tailwindCode": "<div class=\"flex flex-col gap-3 p-5 w-[400px] rounded-2xl bg-white border border-[var(--color-gray-200)]\">\n  {/* Header */}\n  <div class=\"flex items-center gap-3\">\n    <span class=\"inline-flex items-center p-2 rounded-xl bg-[var(--color-gray-100)]\"><RiUploadCloud2Line size={18} class=\"text-[var(--color-gray-700)]\" /></span>\n    <span class=\"flex-1 text-xs font-medium text-[var(--color-gray-900)]\">Upload a file</span>\n    <button type=\"button\" class=\"flex items-center justify-center w-8 h-8 rounded-lg text-[var(--color-secondary-600)] hover:bg-[var(--color-gray-100)]\"><RiCloseLine size={14} /></button>\n  </div>\n  {/* Upload zone */}\n  <UploadDropzone />\n  {/* File cards */}\n  <FileCard state=\"loading\" progress={65} />\n  <FileCard state=\"failed\" />\n  {/* Footer */}\n  <div class=\"flex justify-end items-center gap-2\">\n    <button type=\"button\" class=\"px-2 py-2 text-xs font-medium text-[var(--color-secondary-600)] bg-transparent border border-[var(--color-secondary-300)] rounded-lg\">Cancel</button>\n    <button type=\"button\" class=\"px-2 py-2 text-xs font-medium text-white bg-[var(--color-green-600)] rounded-lg hover:bg-[var(--color-green-700)]\">Upload files</button>\n  </div>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "title", "type": "string", "default": "Upload a file", "description": "Heading rendered next to the upload icon" },
+        { "name": "files", "type": "Array<FileCardProps>", "default": "[]", "description": "List of files to render under the upload zone" },
+        { "name": "accept", "type": "string", "default": ".pdf,.xls,.xlsx", "description": "Accepted MIME types or extensions (passed through to the embedded Upload component)" },
+        { "name": "maxSize", "type": "string", "default": "5MB", "description": "Maximum file size, displayed in the upload zone helper text" },
+        { "name": "onClose", "type": "() => void", "default": "—", "description": "Fires when the user dismisses the panel" },
+        { "name": "onCancel", "type": "() => void", "default": "—", "description": "Fires when the Cancel button is clicked" },
+        { "name": "onSubmit", "type": "(files: File[]) => void", "default": "—", "description": "Fires when the user clicks Upload files" }
+      ],
+      "anatomy": ["Container (white, border gray-200, radius 16px, padding 20px, width 400px)", "Header row: icon (RiUploadCloud2Line, 18px, gray-100 background, radius 12) + title (Geist 12 Medium) + close ghost button (32×32)", "Upload drag-and-drop zone (embedded Upload component, dashed border, radius 12)", "File card list — one entry per file (Loading with progress, Failed with FAILED tag + Retry/Delete, Completed, Read only)", "Footer: Cancel (Outlined Secondary) + Upload files (Filled Primary), justified to the end with 8px gap"],
+      "usage": {
+        "do": ["Use inside Modals or side panels to focus the user on the upload flow", "Always show at least one File card after the user drops a file", "Use the FAILED tag pattern (red-100 background, red-900 text) to mark errored files in the list", "Pair Cancel + Upload — never one without the other"],
+        "dont": ["Do not render the panel inline alongside other form fields — its width and weight are designed for modal contexts", "Do not omit the close button — it must be reachable even when the form is full of files", "Do not change the radius — it is fixed at 16px for the outer container and 12px for the embedded cards"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9780:18935",
+      "name": "File card",
+      "slug": "file-card",
+      "description": "Card that surfaces the lifecycle of an uploaded file. Four states: Loading (with progress bar), Completed, Failed, Read only. Used together with the Upload component.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9780-18935",
+      "category": "data-display",
+      "variants": [
+        {
+          "name": "Loading",
+          "props": { "state": "loading", "progress": 40 },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 p-4 w-[495px] rounded-xl bg-white border border-[var(--color-gray-200)]\">\n  <div class=\"flex items-center gap-3\">\n    <span class=\"inline-flex items-center p-2 rounded-xl bg-[var(--color-gray-100)]\">\n      <RiFileExcel2Fill size={18} class=\"text-[#107C41]\" />\n    </span>\n    <div class=\"flex-1\">\n      <p class=\"text-xs font-medium text-[var(--color-gray-900)]\">QT-APR-001.xls</p>\n      <p class=\"text-[10px] text-[var(--color-gray-600)]\">Date: 10 April 26   Size: 7MB</p>\n    </div>\n    <button type=\"button\" class=\"flex items-center justify-center w-8 h-8 rounded-lg text-[var(--color-secondary-600)] hover:bg-[var(--color-gray-100)]\"><RiCloseLine size={14} /></button>\n  </div>\n  <div class=\"flex items-center gap-3\">\n    <div class=\"flex-1 h-1.5 rounded-full bg-[var(--color-gray-100)]\">\n      <div class=\"h-full rounded-full bg-[var(--color-green-600)]\" style={{ width: \"40%\" }} />\n    </div>\n    <span class=\"text-[10px] text-[var(--color-gray-600)]\">40%</span>\n  </div>\n</div>"
+        },
+        {
+          "name": "Completed",
+          "props": { "state": "completed" },
+          "tailwindCode": "<div class=\"flex items-center gap-3 p-4 w-[495px] rounded-xl bg-white border border-[var(--color-gray-200)]\">\n  <span class=\"inline-flex items-center p-2 rounded-xl bg-[var(--color-gray-100)]\">\n    <RiFileExcel2Fill size={18} class=\"text-[#107C41]\" />\n  </span>\n  <div class=\"flex-1\">\n    <p class=\"text-xs font-medium text-[var(--color-gray-900)]\">QT-APR-001.xls</p>\n    <p class=\"text-[10px] text-[var(--color-gray-600)]\">Date: 10 April 26   Size: 7MB</p>\n  </div>\n  <button type=\"button\" class=\"flex items-center justify-center w-8 h-8 rounded-lg text-[var(--color-secondary-600)] hover:bg-[var(--color-gray-100)]\"><RiCloseLine size={14} /></button>\n</div>"
+        },
+        {
+          "name": "Failed",
+          "props": { "state": "failed" },
+          "tailwindCode": "<div class=\"flex items-center gap-3 p-4 w-[495px] rounded-xl bg-white border border-[var(--color-gray-200)]\">\n  <span class=\"inline-flex items-center p-2 rounded-xl bg-[var(--color-red-50)]\">\n    <RiErrorWarningLine size={18} class=\"text-[var(--color-red-600)]\" />\n  </span>\n  <div class=\"flex-1\">\n    <p class=\"text-xs font-medium text-[var(--color-gray-900)]\">QT-APR-001.xls</p>\n    <p class=\"text-[10px] text-[var(--color-red-600)]\">Upload failed — try again</p>\n  </div>\n  <button type=\"button\" class=\"text-xs font-medium text-[var(--color-green-600)]\">Retry</button>\n  <button type=\"button\" class=\"flex items-center justify-center w-8 h-8 rounded-lg text-[var(--color-secondary-600)] hover:bg-[var(--color-gray-100)]\"><RiCloseLine size={14} /></button>\n</div>"
+        },
+        {
+          "name": "Read only",
+          "props": { "state": "read-only" },
+          "tailwindCode": "<div class=\"flex items-center gap-3 px-4 py-3 w-[495px] rounded-xl bg-white border border-[var(--color-gray-200)]\">\n  <span class=\"inline-flex items-center p-2 rounded-xl bg-[var(--color-gray-100)]\">\n    <RiFileExcel2Fill size={18} class=\"text-[#107C41]\" />\n  </span>\n  <div class=\"flex-1\">\n    <p class=\"text-xs font-medium text-[var(--color-gray-900)]\">QT-APR-001.xls</p>\n    <p class=\"text-[10px] text-[var(--color-gray-600)]\">Date: 10 April 26   Size: 7MB</p>\n  </div>\n  <a href=\"#\" class=\"text-xs font-medium text-[var(--color-green-600)] hover:underline\">View</a>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "state", "type": "enum", "options": ["loading", "completed", "failed", "read-only"], "default": "completed", "description": "Lifecycle state of the file" },
+        { "name": "name", "type": "string", "default": "—", "description": "File name (with extension)" },
+        { "name": "size", "type": "string", "default": "—", "description": "Human-readable file size (e.g. \"7MB\")" },
+        { "name": "uploadedAt", "type": "string", "default": "—", "description": "Date or timestamp of the upload" },
+        { "name": "progress", "type": "number", "default": 0, "description": "Upload percentage (only used when state=loading)" },
+        { "name": "fileType", "type": "enum", "options": ["excel", "pdf", "word", "image", "other"], "default": "other", "description": "Drives the leading icon" },
+        { "name": "onRemove", "type": "() => void", "default": "—", "description": "Fires when the close button is clicked" },
+        { "name": "onRetry", "type": "() => void", "default": "—", "description": "Fires when Retry is clicked in the Failed state" }
+      ],
+      "anatomy": ["Card container (border + radius 12px, padding 16px)", "File icon (colored by file type, on gray-100 background)", "File name + metadata (Geist 12 Medium + Geist 10 Regular)", "Action(s) — close button always, Retry only in Failed, View only in Read only", "Progress bar (only in Loading state)"],
+      "usage": {
+        "do": ["Use a colored, file-type-specific icon (Excel green, PDF red, Word blue)", "Surface the upload progress as a percentage in Loading state", "Provide a clear path forward in Failed (Retry + Remove)", "Use Read only in summary screens or audit logs"],
+        "dont": ["Do not show the close button on Read only cards", "Do not crop the file name — let it wrap to a second line if needed", "Do not change the border radius — it is fixed at 12px"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9511:123750",
+      "name": "Toggle",
+      "slug": "toggle",
+      "description": "Binary on/off switch for instantaneous settings — notifications, dark mode, feature flags. Three sizes (sm, md, lg) and four interactions (default, hover, pressed/on, disabled). The state changes immediately on click; no Save button required.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9511-123750",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Off",
+          "props": { "checked": false, "size": "md", "disabled": false },
+          "tailwindCode": "<button type=\"button\" role=\"switch\" aria-checked=\"false\"\n  class=\"relative inline-flex items-center w-[44px] h-[26px] p-[2px] bg-[var(--color-secondary-200)] rounded-full transition-colors\n    hover:bg-[var(--color-secondary-300)]\">\n  <span class=\"block w-[22px] h-[22px] rounded-full bg-white transition-transform\"></span>\n</button>"
+        },
+        {
+          "name": "On",
+          "props": { "checked": true, "size": "md", "disabled": false },
+          "tailwindCode": "<button type=\"button\" role=\"switch\" aria-checked=\"true\"\n  class=\"relative inline-flex items-center justify-end w-[44px] h-[26px] p-[2px] bg-[var(--color-green-600)] rounded-full transition-colors\n    hover:bg-[var(--color-green-700)]\">\n  <span class=\"block w-[22px] h-[22px] rounded-full bg-white transition-transform\"></span>\n</button>"
+        },
+        {
+          "name": "Disabled (off)",
+          "props": { "checked": false, "size": "md", "disabled": true },
+          "tailwindCode": "<button type=\"button\" role=\"switch\" aria-checked=\"false\" disabled\n  class=\"relative inline-flex items-center w-[44px] h-[26px] p-[2px] bg-[var(--color-secondary-100)] rounded-full cursor-not-allowed\">\n  <span class=\"block w-[22px] h-[22px] rounded-full bg-white\"></span>\n</button>"
+        },
+        {
+          "name": "Disabled (on)",
+          "props": { "checked": true, "size": "md", "disabled": true },
+          "tailwindCode": "<button type=\"button\" role=\"switch\" aria-checked=\"true\" disabled\n  class=\"relative inline-flex items-center justify-end w-[44px] h-[26px] p-[2px] bg-[var(--color-green-200)] rounded-full cursor-not-allowed\">\n  <span class=\"block w-[22px] h-[22px] rounded-full bg-white\"></span>\n</button>"
+        }
+      ],
+      "props": [
+        { "name": "checked", "type": "boolean", "default": false, "description": "Whether the toggle is on. Updating this prop animates the thumb to the other side" },
+        { "name": "size", "type": "enum", "options": ["sm", "md", "lg"], "default": "md", "description": "Track and thumb size — sm (40×22 / thumb 18), md (44×26 / thumb 22), lg (50×28 / thumb 24)" },
+        { "name": "disabled", "type": "boolean", "default": false, "description": "Prevents user interaction" },
+        { "name": "label", "type": "string", "default": "—", "description": "Optional text label rendered next to the toggle" },
+        { "name": "onChange", "type": "(checked: boolean) => void", "default": "—", "description": "Fires when the user toggles the value" }
+      ],
+      "anatomy": ["Track (pill with 9999px radius)", "Thumb (circle, always white)", "Inline padding 2px keeps the thumb inside the track"],
+      "usage": {
+        "do": ["Use for binary settings that take effect immediately (no Save button)", "Always pair with a clear label so users know what is being toggled", "Use Checkbox for batch-confirm flows instead of Toggle", "Animate the thumb smoothly (150ms ease) to communicate the state change"],
+        "dont": ["Do not use for mutually exclusive options — prefer Radio", "Do not use when changes require Apply / Save confirmation — prefer Checkbox", "Do not change the border radius — the pill shape is part of the affordance"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9623:104483",
+      "name": "Textarea",
+      "slug": "textarea",
+      "description": "Multi-line text field for longer free-form input — comments, notes, project descriptions. Three sizes (sm, md, lg) with fixed minimum heights (55/65/71px), seven states (default, hover, focus, fill, success, error, block).",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9623-104483",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "state": "default", "size": "md" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <textarea placeholder=\"Enter text\" rows={3}\n    class=\"w-full px-3 py-3 bg-white border border-[var(--color-gray-300)] rounded-lg text-sm text-[var(--color-gray-700)] placeholder:text-[var(--color-gray-500)] resize-y transition-colors min-h-[65px]\n      hover:border-[var(--color-gray-600)]\n      focus:outline-none focus:border-[var(--color-brand-primary)] focus:border-2\" />\n</div>"
+        },
+        {
+          "name": "Fill",
+          "props": { "state": "fill", "size": "md", "value": "Lorem ipsum dolor sit amet…" },
+          "tailwindCode": "<textarea class=\"w-[250px] px-3 py-3 bg-white border border-[var(--color-gray-300)] rounded-lg text-sm text-[var(--color-gray-700)] resize-y min-h-[65px]\">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</textarea>"
+        },
+        {
+          "name": "Success",
+          "props": { "state": "success", "size": "md" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <textarea readonly class=\"w-full px-3 py-3 bg-white border-2 border-[var(--color-green-700)] rounded-lg text-sm text-[var(--color-gray-900)] resize-y min-h-[65px]\">Looks great.</textarea>\n  <span class=\"px-1 text-[10px] text-[var(--color-green-700)]\">Looks good</span>\n</div>"
+        },
+        {
+          "name": "Error",
+          "props": { "state": "error", "size": "md" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <textarea class=\"w-full px-3 py-3 bg-white border-2 border-[var(--color-red-600)] rounded-lg text-sm text-[var(--color-gray-900)] resize-y min-h-[65px]\"></textarea>\n  <span class=\"px-1 text-[10px] text-[var(--color-red-600)]\">Required field</span>\n</div>"
+        },
+        {
+          "name": "Block (disabled)",
+          "props": { "state": "block", "size": "md" },
+          "tailwindCode": "<textarea disabled placeholder=\"Enter text\"\n  class=\"w-[250px] px-3 py-3 bg-[var(--color-gray-50)] border border-[var(--color-gray-200)] rounded-lg text-sm text-[var(--color-gray-500)] placeholder:text-[var(--color-gray-500)] resize-none cursor-not-allowed min-h-[65px]\" />"
+        }
+      ],
+      "props": [
+        { "name": "size", "type": "enum", "options": ["sm", "md", "lg"], "default": "md", "description": "Padding, font size, and minimum height — sm (8px / 12px / 55px), md (12px / 14px / 65px), lg (12px / 16px / 71px)" },
+        { "name": "state", "type": "enum", "options": ["default", "hover", "focus", "fill", "success", "error", "block"], "default": "default", "description": "Visual + validation state. Focus / Success / Error apply a 2px border" },
+        { "name": "label", "type": "string", "default": "Label", "description": "Text label above the field" },
+        { "name": "placeholder", "type": "string", "default": "Enter text", "description": "Hint text shown when empty" },
+        { "name": "value", "type": "string", "default": "—", "description": "Current text content" },
+        { "name": "rows", "type": "number", "default": 3, "description": "Default visible rows (the textarea is also resizable vertically)" },
+        { "name": "resize", "type": "enum", "options": ["none", "vertical", "both"], "default": "vertical", "description": "Whether the user can resize the textarea" },
+        { "name": "helperText", "type": "string", "default": "—", "description": "Optional helper text under the field" },
+        { "name": "errorText", "type": "string", "default": "—", "description": "Error message (shown when state=error)" }
+      ],
+      "anatomy": ["Label (Geist Medium)", "Textarea container (border + radius 8px)", "Multi-line text input with vertical resize handle", "Helper / error / success text below"],
+      "usage": {
+        "do": ["Use for free-form content longer than a single line — comments, notes, project descriptions", "Set a sensible default rows count (2–4) that matches expected input length", "Allow vertical resize so users can expand the field for longer entries", "Pair with character counter for length-limited fields"],
+        "dont": ["Do not use for short single-line answers — prefer Input", "Do not disable resize unless space is constrained", "Do not stack helper + error simultaneously", "Do not change the border radius — it is fixed at 8px"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8779:87514",
+      "name": "Phone input",
+      "slug": "phone-input",
+      "description": "Specialized input for phone numbers. Includes a country selector (flag + chevron) and an indicative country code prefix in front of the user-entered digits. Three sizes (sm, md, lg) and seven states (default, hover, focus, fill, success, error, block).",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8779-87514",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "state": "default", "size": "md", "country": "NL" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Phone number</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border border-[var(--color-gray-300)] rounded-lg transition-colors\n    hover:border-[var(--color-gray-600)]\n    focus-within:border-[var(--color-brand-primary)] focus-within:border-2\">\n    <button type=\"button\" class=\"flex items-center gap-1\">\n      <CountryFlag code=\"NL\" />\n      <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n    </button>\n    <span class=\"text-sm text-[var(--color-gray-500)]\">(+31)</span>\n    <input type=\"tel\" placeholder=\"(000) - 000 0000\"\n      class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-700)] placeholder:text-[var(--color-gray-500)]\" />\n  </div>\n</div>"
+        },
+        {
+          "name": "Filled",
+          "props": { "state": "fill", "size": "md", "country": "NL", "value": "612345678" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Phone number</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border border-[var(--color-gray-300)] rounded-lg\">\n    <button type=\"button\" class=\"flex items-center gap-1\">\n      <CountryFlag code=\"NL\" />\n      <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n    </button>\n    <span class=\"text-sm text-[var(--color-gray-500)]\">(+31)</span>\n    <input type=\"tel\" value=\"612 345 678\"\n      class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-700)]\" />\n  </div>\n</div>"
+        },
+        {
+          "name": "Success",
+          "props": { "state": "success", "size": "md", "country": "NL" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Phone number</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border-2 border-[var(--color-green-700)] rounded-lg\">\n    <CountryFlag code=\"NL\" />\n    <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n    <span class=\"text-sm text-[var(--color-gray-500)]\">(+31)</span>\n    <input type=\"tel\" value=\"612 345 678\" class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-700)]\" />\n  </div>\n  <span class=\"px-1 text-[10px] text-[var(--color-green-700)]\">Looks good</span>\n</div>"
+        },
+        {
+          "name": "Error",
+          "props": { "state": "error", "size": "md", "country": "NL" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Phone number</label>\n  <div class=\"flex items-center gap-2 px-3 py-3 bg-white border-2 border-[var(--color-red-600)] rounded-lg\">\n    <CountryFlag code=\"NL\" />\n    <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n    <span class=\"text-sm text-[var(--color-gray-500)]\">(+31)</span>\n    <input type=\"tel\" value=\"123\" class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-900)]\" />\n  </div>\n  <span class=\"px-1 text-[10px] text-[var(--color-red-600)]\">Required field</span>\n</div>"
+        },
+        {
+          "name": "Block (disabled)",
+          "props": { "state": "block", "size": "md", "country": "NL" },
+          "tailwindCode": "<div class=\"flex items-center gap-2 px-3 py-3 w-[250px] bg-[var(--color-gray-50)] border border-[var(--color-gray-200)] rounded-lg cursor-not-allowed\">\n  <CountryFlag code=\"NL\" />\n  <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-500)]\" />\n  <span class=\"text-sm text-[var(--color-gray-500)]\">(+31)</span>\n  <input type=\"tel\" disabled placeholder=\"(000) - 000 0000\"\n    class=\"flex-1 bg-transparent border-0 outline-none text-sm text-[var(--color-gray-500)] cursor-not-allowed\" />\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "size", "type": "enum", "options": ["sm", "md", "lg"], "default": "md", "description": "Container padding and font size — sm (8px padding, 12px font), md (12px padding, 14px font), lg (12px padding, 16px font)" },
+        { "name": "state", "type": "enum", "options": ["default", "hover", "focus", "fill", "success", "error", "block"], "default": "default", "description": "Visual + validation state. Focus / Success / Error apply a 2px border" },
+        { "name": "country", "type": "enum", "options": ["NL", "US", "GB", "DE", "ES", "FR"], "default": "NL", "description": "Selected country — controls the flag and dialing code" },
+        { "name": "value", "type": "string", "default": "—", "description": "Phone number entered by the user (without the country code)" },
+        { "name": "label", "type": "string", "default": "Phone number", "description": "Text label above the field" },
+        { "name": "placeholder", "type": "string", "default": "(000) - 000 0000", "description": "Hint text shown when the field is empty" },
+        { "name": "showCountrySelector", "type": "boolean", "default": true, "description": "Render the flag + chevron at the start so users can switch country" },
+        { "name": "helperText", "type": "string", "default": "—", "description": "Optional helper text under the field" },
+        { "name": "errorText", "type": "string", "default": "—", "description": "Error message (shown when state=error)" }
+      ],
+      "anatomy": ["Label (Geist Medium)", "Input container (border + radius 8px)", "Country selector (flag + chevron, opens picker)", "Indicative dialing code (e.g. \"(+31)\", Geist Regular, gray-500)", "Phone number input", "Helper / error / success text"],
+      "usage": {
+        "do": ["Always include the country selector and country code so the format is unambiguous", "Default the country to the user's locale or the project's primary region", "Use Geist 14 for md, 12 for sm, 16 for lg to align with other text inputs", "Show Required-field error when the value is empty on submit"],
+        "dont": ["Do not hide the dialing code — phone numbers are ambiguous without it", "Do not allow free-form country code typing alongside the picker — pick one entry path", "Do not stack helper + error simultaneously", "Do not change the border radius — it is fixed at 8px"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "293:18190",
+      "name": "Dropdown",
+      "slug": "dropdown",
+      "description": "Trigger button that reveals a menu of selectable options. Three sizes (sm, md, lg), seven states (default, hover, focus, fill, success, error, block), optional leading Remix icon, chevron arrow, label, and helper/error text.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=293-18190",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "state": "default", "size": "md", "leadingIcon": false, "showArrow": true },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <button type=\"button\" class=\"flex items-center gap-2 px-3 py-3 bg-white border border-[var(--color-gray-300)] rounded-lg transition-colors\n    hover:border-[var(--color-gray-600)]\n    focus:border-[var(--color-brand-primary)] focus:border-2\">\n    <span class=\"flex-1 text-left text-sm text-[var(--color-gray-500)]\">Select</span>\n    <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n  </button>\n</div>"
+        },
+        {
+          "name": "With leading icon",
+          "props": { "state": "default", "size": "md", "leadingIcon": true, "showArrow": true },
+          "tailwindCode": "<button type=\"button\" class=\"flex items-center gap-2 px-3 py-3 w-[250px] bg-white border border-[var(--color-gray-300)] rounded-lg\">\n  <RiMapPin2Line size={18} class=\"text-[var(--color-gray-700)]\" />\n  <span class=\"flex-1 text-left text-sm text-[var(--color-gray-500)]\">Select location</span>\n  <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n</button>"
+        },
+        {
+          "name": "Success",
+          "props": { "state": "success", "size": "md" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <button type=\"button\" class=\"flex items-center gap-2 px-3 py-3 bg-white border-2 border-[var(--color-green-700)] rounded-lg\">\n    <span class=\"flex-1 text-left text-sm text-[var(--color-gray-700)]\">Selected option</span>\n    <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n  </button>\n  <span class=\"px-1 text-[10px] text-[var(--color-green-700)]\">Looks good</span>\n</div>"
+        },
+        {
+          "name": "Error",
+          "props": { "state": "error", "size": "md" },
+          "tailwindCode": "<div class=\"flex flex-col gap-1 w-[250px]\">\n  <label class=\"px-1 text-[10px] font-medium text-[var(--color-secondary-600)]\">Label</label>\n  <button type=\"button\" class=\"flex items-center gap-2 px-3 py-3 bg-white border-2 border-[var(--color-red-500)] rounded-lg\">\n    <span class=\"flex-1 text-left text-sm text-[var(--color-gray-500)]\">Select</span>\n    <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-700)]\" />\n  </button>\n  <span class=\"px-1 text-[10px] text-[var(--color-red-500)]\">Required field</span>\n</div>"
+        },
+        {
+          "name": "Block (disabled)",
+          "props": { "state": "block", "size": "md" },
+          "tailwindCode": "<button type=\"button\" disabled class=\"flex items-center gap-2 px-3 py-3 w-[250px] bg-[var(--color-gray-50)] border border-[var(--color-gray-200)] rounded-lg cursor-not-allowed\">\n  <span class=\"flex-1 text-left text-sm text-[var(--color-gray-500)]\">Select</span>\n  <RiArrowDownSLine size={16} class=\"text-[var(--color-gray-500)]\" />\n</button>"
+        }
+      ],
+      "props": [
+        { "name": "size", "type": "enum", "options": ["sm", "md", "lg"], "default": "md", "description": "Trigger padding and font size — sm (8px padding, 12px font), md (12px padding, 14px font), lg (12px padding, 16px font)" },
+        { "name": "state", "type": "enum", "options": ["default", "hover", "focus", "fill", "success", "error", "block"], "default": "default", "description": "Visual + validation state. Focus / Success / Error apply a 2px border" },
+        { "name": "label", "type": "string", "default": "Label", "description": "Text label rendered above the trigger" },
+        { "name": "placeholder", "type": "string", "default": "Select", "description": "Text shown when no option is selected" },
+        { "name": "options", "type": "Array<{ value, label, icon? }>", "default": "[]", "description": "List of selectable options revealed in the menu" },
+        { "name": "value", "type": "string", "default": "—", "description": "Currently selected option value" },
+        { "name": "leadingIcon", "type": "boolean", "default": false, "description": "Show a Remix icon at the start of the trigger" },
+        { "name": "showArrow", "type": "boolean", "default": true, "description": "Show the trailing chevron icon (RiArrowDownSLine)" },
+        { "name": "helperText", "type": "string", "default": "—", "description": "Optional helper text under the trigger" },
+        { "name": "errorText", "type": "string", "default": "—", "description": "Error message (shown when state=error)" }
+      ],
+      "anatomy": ["Label (Geist Medium)", "Trigger container (border + radius 8px)", "Leading icon (optional, Remix line set, 14/18/20px per size)", "Selected value or placeholder text", "Trailing chevron (RiArrowDownSLine, optional)", "Menu panel (revealed on open)", "Helper / error / success text"],
+      "usage": {
+        "do": ["Use for selecting one option from a list of 4 or more", "Always include a label, even if visually subtle", "Use a leading icon to communicate the field type (location, person, category)", "Show the trailing chevron so users know the trigger opens a menu", "Match the size to the surrounding form fields"],
+        "dont": ["Do not use for fewer than 4 options — prefer Radio", "Do not hide the chevron — it is the primary affordance", "Do not show both a helper and an error message simultaneously", "Do not change the border radius — it is fixed at 8px"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8843:56826",
+      "name": "Alert",
+      "slug": "alert",
+      "description": "Feedback message for status, success, warning, error, or informational context.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8843-56826",
+      "category": "feedback",
+      "variants": [
+        {
+          "name": "Success",
+          "props": { "variant": "success" },
+          "tailwindCode": "<div class=\"flex items-start gap-3 p-4 rounded-xl bg-[var(--color-green-50)] border border-[var(--color-green-200)] text-[var(--color-green-900)]\">\n  <span class=\"font-semibold\">Success.</span>\n  <span class=\"text-sm\">Your quote has been submitted.</span>\n</div>"
+        },
+        {
+          "name": "Warning",
+          "props": { "variant": "warning" },
+          "tailwindCode": "<div class=\"flex items-start gap-3 p-4 rounded-xl bg-[var(--color-yellow-50)] border border-[var(--color-yellow-300)] text-[var(--color-yellow-900)]\">\n  <span class=\"font-semibold\">Warning.</span>\n  <span class=\"text-sm\">Some fields need your attention.</span>\n</div>"
+        },
+        {
+          "name": "Danger",
+          "props": { "variant": "danger" },
+          "tailwindCode": "<div class=\"flex items-start gap-3 p-4 rounded-xl bg-[var(--color-red-50)] border border-[var(--color-red-300)] text-[var(--color-red-900)]\">\n  <span class=\"font-semibold\">Error.</span>\n  <span class=\"text-sm\">We couldn't save your changes.</span>\n</div>"
+        },
+        {
+          "name": "Info",
+          "props": { "variant": "info" },
+          "tailwindCode": "<div class=\"flex items-start gap-3 p-4 rounded-xl bg-[var(--color-info-50)] border border-[var(--color-info-200)] text-[var(--color-info-900)]\">\n  <span class=\"font-semibold\">Heads up.</span>\n  <span class=\"text-sm\">New features are available.</span>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "variant", "type": "enum", "options": ["success", "warning", "danger", "info"], "default": "info", "description": "Semantic meaning" }
+      ],
+      "anatomy": ["Icon", "Title", "Description", "Dismiss action (optional)"],
+      "usage": {
+        "do": ["Match variant to the semantic meaning of the message", "Keep alert content concise"],
+        "dont": ["Do not use modal dialogs for low-severity feedback — prefer Alert"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9225:117809",
+      "name": "Table",
+      "slug": "table",
+      "description": "Display rows of structured data — quotes, distributors, projects. Header-Table is a single 54px-tall bar with a soft background-2 fill and rounded corners. Content-Table rows have three states (Default, Hover, Focus) with a bottom divider that thickens on Focus.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9225-117207",
+      "category": "data-display",
+      "variants": [
+        {
+          "name": "Header — Default",
+          "props": { "part": "header" },
+          "tailwindCode": "<div class=\"flex items-center justify-between px-3 py-3 h-[54px] rounded-lg bg-[var(--color-background-2)] border border-[var(--color-gray-200)]\">\n  <span class=\"text-sm font-medium text-[var(--color-gray-700)]\">Column</span>\n  <RiArrowUpDownLine size={16} class=\"text-[var(--color-gray-500)]\" />\n</div>"
+        },
+        {
+          "name": "Row — Default",
+          "props": { "state": "default" },
+          "tailwindCode": "<div class=\"flex items-center justify-between px-3 py-2 border-b border-[var(--color-gray-200)]\">\n  <span class=\"text-sm text-[var(--color-gray-900)]\">Cell content</span>\n  <span class=\"text-sm text-[var(--color-gray-700)]\">Riad</span>\n</div>"
+        },
+        {
+          "name": "Row — Hover",
+          "props": { "state": "hover" },
+          "tailwindCode": "<div class=\"flex items-center justify-between px-3 py-2 bg-[var(--color-background-2)] border-b border-[var(--color-gray-200)]\">\n  ...\n</div>"
+        },
+        {
+          "name": "Row — Focus (selected)",
+          "props": { "state": "focus" },
+          "tailwindCode": "<div class=\"flex items-center justify-between px-3 py-2 border-b border-[var(--color-gray-600)]\">\n  ...\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "columns", "type": "Array<{ key, label, sortable?, align?, width? }>", "default": "[]", "description": "Column definitions rendered in the Header" },
+        { "name": "rows", "type": "Array<Record<string, ReactNode>>", "default": "[]", "description": "Row data keyed by column.key" },
+        { "name": "sortBy", "type": "string", "default": "—", "description": "Currently sorted column" },
+        { "name": "sortDir", "type": "enum", "options": ["asc", "desc"], "default": "asc", "description": "Sort direction" },
+        { "name": "onSort", "type": "(key: string) => void", "default": "—", "description": "Fires when the user clicks a sortable column header" },
+        { "name": "selectedKey", "type": "string", "default": "—", "description": "Key of the focused / selected row" },
+        { "name": "onRowClick", "type": "(key: string) => void", "default": "—", "description": "Fires when a row is clicked" },
+        { "name": "emptyState", "type": "ReactNode", "default": "—", "description": "Rendered in place of rows when the table is empty" }
+      ],
+      "anatomy": ["Header row — height 54, bg background-2, border 1px gray-200, radius 8, padding 12. Column label (Geist 14 Medium gray-700) + sort indicator (RiArrowUpDownLine 16, gray-500)", "Content row — padding 8×12, border-bottom 1px gray-200. Default: transparent. Hover: bg background-2. Focus / selected: border-bottom 1px gray-600 (the divider thickens to signal selection)", "Cell text — Geist 14, gray-900 for primary content, gray-700 for secondary"],
+      "usage": {
+        "do": ["Use sortable headers for any column where ordering matters (date, name, status)", "Right-align numeric columns; left-align everything else", "Use Tag / Status Badge inside cells for state, not coloured text", "Render an empty state component when rows.length === 0 instead of just hiding the body", "Keep at most ~7 columns at default density — beyond that, use a side-over for detail"],
+        "dont": ["Do not put interactive controls inside a sortable header (buttons swallow the sort click)", "Do not change the row height — vertical rhythm relies on it", "Do not stack tables next to tables — use Tabs to switch views"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9729:67756",
+      "name": "Card",
+      "slug": "card",
+      "description": "Surface container for grouping related content — quote summaries, dashboard tiles, feature blocks.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9729-67756",
+      "category": "data-display",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "variant": "default" },
+          "tailwindCode": "<div class=\"flex flex-col gap-3 p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm\">\n  <h3 class=\"text-lg font-semibold text-[var(--color-text-primary)]\">Solar canopy</h3>\n  <p class=\"text-sm text-[var(--color-text-secondary)]\">A modular canopy system that generates clean power on commercial parking lots.</p>\n  <button class=\"self-start text-sm font-semibold text-[var(--color-brand-primary)] hover:underline\">View details</button>\n</div>"
+        },
+        {
+          "name": "Elevated",
+          "props": { "variant": "elevated" },
+          "tailwindCode": "<div class=\"flex flex-col gap-3 p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg\">\n  <h3 class=\"text-lg font-semibold text-[var(--color-text-primary)]\">Wind microgrid</h3>\n  <p class=\"text-sm text-[var(--color-text-secondary)]\">Distributed wind generation paired with on-site battery storage.</p>\n  <button class=\"self-start text-sm font-semibold text-[var(--color-brand-primary)] hover:underline\">View details</button>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "variant", "type": "enum", "options": ["default", "elevated"], "default": "default", "description": "Shadow depth" }
+      ],
+      "anatomy": ["Container", "Header (optional)", "Body content", "Footer / actions (optional)"],
+      "usage": {
+        "do": ["Group related content within a single card", "Use shadows to convey hierarchy"],
+        "dont": ["Do not nest cards inside cards"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8867:7582",
+      "name": "Badge",
+      "slug": "badge",
+      "description": "Compact indicator overlaid on icons or controls to surface unread state, counts, or status. Five colors (Gray, Green, Red, Yellow, Blue), three sizes (xs, sm, md), and two types (Fill, Outlined). The xs size renders as a 6×6 dot — used for unread signals — while sm and md render a count.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8867-7582",
+      "category": "data-display",
+      "variants": [
+        {
+          "name": "xs — dot",
+          "props": { "size": "xs", "color": "red", "type": "fill" },
+          "tailwindCode": "<span class=\"inline-block w-1.5 h-1.5 rounded-full bg-[var(--color-red-600)]\" />"
+        },
+        {
+          "name": "sm — Fill",
+          "props": { "size": "sm", "color": "red", "type": "fill", "count": 4 },
+          "tailwindCode": "<span class=\"inline-flex items-center justify-center w-[14px] h-[14px] rounded-full bg-[var(--color-red-600)] text-[var(--color-red-50)] border-2 border-white text-[8px] font-medium\">\n  4\n</span>"
+        },
+        {
+          "name": "md — Outlined",
+          "props": { "size": "md", "color": "red", "type": "outlined", "count": 4 },
+          "tailwindCode": "<span class=\"inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[var(--color-red-100)] text-[var(--color-red-800)] text-[10px] font-medium\">\n  4\n</span>"
+        }
+      ],
+      "props": [
+        { "name": "size", "type": "enum", "options": ["xs", "sm", "md"], "default": "sm", "description": "xs (6×6 dot, no count), sm (14×14), md (18×18)" },
+        { "name": "color", "type": "enum", "options": ["gray", "green", "red", "yellow", "blue"], "default": "red", "description": "Semantic color of the badge" },
+        { "name": "type", "type": "enum", "options": ["fill", "outlined"], "default": "fill", "description": "Fill uses color-600 bg + light text; Outlined uses color-100 bg + dark text" },
+        { "name": "count", "type": "number", "default": "—", "description": "Number to render. Ignored for size=xs" },
+        { "name": "maxCount", "type": "number", "default": 99, "description": "Numbers above this render as 'N+' (e.g. 99+)" }
+      ],
+      "anatomy": ["Container — circle (radius 9999, padding 4 for sm/md)", "Halo border — 2px white in Fill type to lift the badge off the icon underneath", "Count text — Geist 8 Medium (sm) or Geist 10 Medium (md)"],
+      "usage": {
+        "do": ["Use xs (dot) for binary unread signals", "Use sm / md with a count for queues, inboxes, or notifications", "Anchor badges to the top-right of the trigger icon (Navbar / Sidebar)", "Match the color to the urgency — Red for errors/required, Yellow for warning, Green for positive, Blue for informational, Gray for neutral"],
+        "dont": ["Do not stack two badges on the same icon — pick one signal", "Do not put long copy inside — keep it to a number or two-letter code", "Do not omit the white halo on Fill badges — it is what separates the badge from the icon underneath"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9751:29781",
+      "name": "Chip",
+      "slug": "chip",
+      "description": "Interactive pill control for filters, selections, and quick toggles. Six colors (Black, Red, Green, Yellow, Blue, Info) and three states (Default, Hover, Pressed). The Pressed state includes a trailing close icon so users can deselect.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9751-29781",
+      "category": "forms",
+      "variants": [
+        {
+          "name": "Default",
+          "props": { "state": "default", "color": "black" },
+          "tailwindCode": "<button class=\"inline-flex items-center gap-1 px-3 py-1 h-7 rounded-lg border border-[var(--color-secondary-300)] bg-transparent text-[10px] font-medium text-[var(--color-secondary-600)] transition-colors\n  hover:bg-[var(--color-secondary-50)]\n  active:bg-[var(--color-secondary-100)] active:text-[var(--color-secondary-700)]\">\n  Chip\n</button>"
+        },
+        {
+          "name": "Hover",
+          "props": { "state": "hover", "color": "black" },
+          "tailwindCode": "<button class=\"... bg-[var(--color-secondary-50)] border-[var(--color-secondary-300)] text-[var(--color-secondary-600)]\">Chip</button>"
+        },
+        {
+          "name": "Pressed (selected)",
+          "props": { "state": "pressed", "color": "black" },
+          "tailwindCode": "<button class=\"inline-flex items-center gap-1 pl-3 pr-2 py-1 h-7 rounded-lg border border-[var(--color-secondary-300)] bg-[var(--color-secondary-100)] text-[10px] font-medium text-[var(--color-secondary-700)]\">\n  Chip\n  <RiCloseLine size={14} />\n</button>"
+        }
+      ],
+      "props": [
+        { "name": "label", "type": "string", "default": "Chip", "description": "Text content" },
+        { "name": "color", "type": "enum", "options": ["black", "red", "green", "yellow", "blue", "info"], "default": "black", "description": "Border + text color" },
+        { "name": "state", "type": "enum", "options": ["default", "hover", "pressed"], "default": "default", "description": "Visual state. Pressed signals an active selection and renders a close icon" },
+        { "name": "selected", "type": "boolean", "default": false, "description": "Whether the chip is currently selected (sets state to Pressed)" },
+        { "name": "onRemove", "type": "() => void", "default": "—", "description": "Fires when the user clicks the close icon (Pressed only)" },
+        { "name": "onClick", "type": "() => void", "default": "—", "description": "Fires when the user clicks the chip body" }
+      ],
+      "anatomy": ["Container — pill (height 28, padding 4×12, radius 8, 1px border)", "Label — Geist 10 Medium, padding adjusts to 4 8 4 12 when close icon is present", "Close icon — RiCloseLine 14×14, only in Pressed state"],
+      "usage": {
+        "do": ["Use for filters — \"Status: active\", \"Region: NL\" — that the user can toggle on and off", "Pair multiple chips to express AND combinations of filters", "Use the close icon in the Pressed state so users can dismiss the chip with one click"],
+        "dont": ["Do not stack chips vertically — they read as a row of filters", "Do not pair Chip with Button in the same group — pick one affordance", "Do not change the radius (8px) — it is part of the chip's pill identity"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9184:105589",
+      "name": "Tag",
+      "slug": "tag",
+      "description": "Small filled label for categorization and metadata — distributor type, project phase, certification. Five colors (Green, Yellow, Blue, Red, Gray) and two sizes (sm, md). Read-only by default; not interactive.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9184-105589",
+      "category": "data-display",
+      "variants": [
+        {
+          "name": "sm — Green",
+          "props": { "size": "sm", "color": "green" },
+          "tailwindCode": "<span class=\"inline-flex items-center gap-1 px-2 h-5 rounded text-[10px] font-medium bg-[var(--color-green-100)] text-[var(--color-green-900)]\">\n  PLACEHOLDER\n</span>"
+        },
+        {
+          "name": "md — Yellow",
+          "props": { "size": "md", "color": "yellow" },
+          "tailwindCode": "<span class=\"inline-flex items-center gap-1 px-2 py-1 rounded text-sm font-medium bg-[var(--color-yellow-100)] text-[var(--color-yellow-900)]\">\n  PLACEHOLDER\n</span>"
+        },
+        {
+          "name": "sm — Red",
+          "props": { "size": "sm", "color": "red" },
+          "tailwindCode": "<span class=\"inline-flex items-center gap-1 px-2 h-5 rounded text-[10px] font-medium bg-[var(--color-red-100)] text-[var(--color-red-900)]\">\n  FAILED\n</span>"
+        }
+      ],
+      "props": [
+        { "name": "label", "type": "string", "default": "PLACEHOLDER", "description": "Text content. Rendered as-is — uppercase if the source label is uppercase" },
+        { "name": "color", "type": "enum", "options": ["green", "yellow", "blue", "red", "gray"], "default": "gray", "description": "Bg uses color-100; text uses color-900" },
+        { "name": "size", "type": "enum", "options": ["sm", "md"], "default": "sm", "description": "sm (height 20, Geist 10) or md (Geist 14, hug height)" },
+        { "name": "leadingIcon", "type": "ReactNode", "default": "—", "description": "Optional small icon rendered before the label" }
+      ],
+      "anatomy": ["Container — rectangle with radius 4, padding 6×8 (sm) or 4×8 (md)", "Label — Geist 10 Medium (sm) or Geist 14 Medium (md)"],
+      "usage": {
+        "do": ["Use Tags for read-only categorization — distributor type, certification, phase", "Use Red for FAILED / ERROR statuses (matches the failed File card)", "Use Yellow for in-progress or pending categorizations", "Keep tag content under 20 characters; if longer, switch to a Card or list row"],
+        "dont": ["Do not make Tags clickable — use Chip if the user can toggle the filter", "Do not change the radius (4px) — Tags differ from Chips by their squarer corners", "Do not lower the contrast — color-100 background paired with color-900 text is intentional for accessibility"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "9729:83799",
+      "name": "Side over",
+      "slug": "side-over",
+      "description": "Slide-in panel anchored to the right edge of the viewport. 543px wide × full-height with a header (title + actions + close) and a body that hosts tabs, lists, toasts, or empty states. Two cases from the Figma source — Active (default content) and Pending (with a warning toast and empty state).",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9729-83799",
+      "category": "overlay",
+      "variants": [
+        {
+          "name": "Active",
+          "props": { "variant": "active" },
+          "tailwindCode": "<div class=\"fixed inset-0 flex justify-end bg-black/40\">\n  <aside class=\"w-[543px] h-full bg-white flex flex-col rounded-l-xl shadow-xl\">\n    <header class=\"flex items-center gap-3 px-6 py-5 border-b border-[var(--color-gray-100)]\">\n      <div class=\"flex-1 flex items-center gap-2.5\">\n        <Avatar />\n        <div>\n          <h2 class=\"text-base font-semibold text-[var(--color-gray-900)]\">Distribuidor activo</h2>\n          <p class=\"text-xs text-[var(--color-gray-600)]\">Active partner since 2024</p>\n        </div>\n      </div>\n      <div class=\"flex items-center gap-1\">\n        <IconButton><RiPencilLine /></IconButton>\n        <IconButton><RiMore2Line /></IconButton>\n      </div>\n      <IconButton><RiCloseLine /></IconButton>\n    </header>\n    <div class=\"flex flex-col gap-4 flex-1 p-6 overflow-y-auto\">\n      <Tabs items={[\"Members\", \"Files\", \"History\"]} />\n      <div class=\"flex items-center justify-between\">\n        <h3 class=\"text-sm font-semibold text-[var(--color-gray-900)]\">Members</h3>\n        <Button variant=\"outlined\" intent=\"secondary\" size=\"sm\" leadingIcon={<RiAddLine />}>Invite</Button>\n      </div>\n      <ul class=\"flex flex-col gap-2\">\n        {members.map((m) => <MemberRow key={m.id} {...m} />)}\n      </ul>\n    </div>\n  </aside>\n</div>"
+        },
+        {
+          "name": "Pending",
+          "props": { "variant": "pending" },
+          "tailwindCode": "<aside class=\"w-[543px] h-full bg-white flex flex-col rounded-l-xl shadow-xl\">\n  <header class=\"flex items-center gap-3 px-6 py-5 border-b border-[var(--color-gray-100)]\">\n    ...\n  </header>\n  <div class=\"flex flex-col gap-4 flex-1 p-6\">\n    <Toast intent=\"warning\" title=\"Toast Event\" description=\"This distributor is pending to activation, please set terms first.\" action />\n    <Tabs items={[\"Members\", \"Files\", \"History\"]} />\n    <div class=\"flex items-center justify-between\">\n      <h3 class=\"text-sm font-semibold text-[var(--color-gray-900)]\">Members</h3>\n      <Button variant=\"outlined\" intent=\"secondary\" size=\"sm\" disabled>Invite</Button>\n    </div>\n    <div class=\"flex flex-col items-center justify-center gap-3 py-10\">\n      <span class=\"text-sm text-[var(--color-gray-600)]\">No members yet</span>\n      <Button variant=\"filled\" intent=\"primary\" size=\"md\">Set terms</Button>\n    </div>\n  </div>\n</aside>"
+        }
+      ],
+      "props": [
+        { "name": "open", "type": "boolean", "default": false, "description": "Visibility state — when true, the panel slides in from the right" },
+        { "name": "variant", "type": "enum", "options": ["active", "pending"], "default": "active", "description": "Content variant — Active shows the default detail layout, Pending surfaces a warning Toast and an empty state" },
+        { "name": "title", "type": "string", "default": "—", "description": "Header title" },
+        { "name": "subtitle", "type": "string", "default": "—", "description": "Optional secondary line under the title" },
+        { "name": "onClose", "type": "() => void", "default": "—", "description": "Fires when the user clicks the overlay, close icon, or presses Esc" },
+        { "name": "headerActions", "type": "ReactNode", "default": "—", "description": "Inline icon-button actions rendered before the close icon" },
+        { "name": "children", "type": "ReactNode", "default": "—", "description": "Body content — typically Tabs + section + list / toast / empty state" }
+      ],
+      "anatomy": ["Overlay (black/40, full viewport)", "Panel — 543px wide, full height, bg white, radius 12 left side, shadow", "Header — padding 20/24, gap 12, border-bottom 0.5px gray-100. Item (avatar + title block), inline action icon buttons, close icon (RiCloseLine 20px)", "Body — padding 24, gap 16, flex column. Hosts Tabs, section titles + actions, lists, toasts, or empty states", "Pending case additions — Toast (warning intent: bg yellow-50, border 1px yellow-700, padding 12, radius 12), centered empty state (gap 12, padding 40 0)"],
+      "usage": {
+        "do": ["Use for inspecting a single record without leaving the current page — distributor detail, project file, quote review", "Anchor the panel to the right edge of the viewport and animate it in (200ms ease)", "Surface destructive or blocking actions in the header (icon buttons before the close X) — keep the primary CTA inside the body", "Use the Pending variant for records that require setup before the Active flow is meaningful — pair the toast with a Set terms / Approve CTA"],
+        "dont": ["Do not stack two Side overs — close one before opening another", "Do not change the width (543px) — pages are designed against this footprint", "Do not put primary navigation in the header — the panel is for one record at a time", "Do not omit the close X — overlay click + Esc are nice-to-have but the visible X is required"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8843:60020",
+      "name": "Stepper",
+      "slug": "stepper",
+      "description": "Horizontal progress indicator for multi-step flows — onboarding, quote submission, distributor activation. Comes in 2 / 3 / 4 / 5 step variants and four step states (default, focus / current, done, error).",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8843-60020",
+      "category": "navigation",
+      "variants": [
+        {
+          "name": "2 Steps",
+          "props": { "steps": 2, "current": 1 },
+          "tailwindCode": "<ol class=\"flex items-center gap-3 px-3 py-1\">\n  <StepperItem state=\"focus\" index={1} label=\"Step 1\" />\n  <Divider />\n  <StepperItem state=\"default\" index={2} label=\"Step 2\" />\n</ol>"
+        },
+        {
+          "name": "3 Steps",
+          "props": { "steps": 3, "current": 2 },
+          "tailwindCode": "<ol class=\"flex items-center gap-3 px-3 py-1\">\n  <StepperItem state=\"done\" index={1} label=\"Account\" />\n  <Divider done />\n  <StepperItem state=\"focus\" index={2} label=\"Address\" />\n  <Divider />\n  <StepperItem state=\"default\" index={3} label=\"Review\" />\n</ol>"
+        },
+        {
+          "name": "4 Steps",
+          "props": { "steps": 4, "current": 3 },
+          "tailwindCode": "<ol class=\"flex items-center gap-3 px-3 py-1\">\n  <StepperItem state=\"done\" index={1} label=\"Account\" />\n  <Divider done />\n  <StepperItem state=\"done\" index={2} label=\"Project\" />\n  <Divider done />\n  <StepperItem state=\"focus\" index={3} label=\"Products\" />\n  <Divider />\n  <StepperItem state=\"default\" index={4} label=\"Review\" />\n</ol>"
+        },
+        {
+          "name": "5 Steps",
+          "props": { "steps": 5, "current": 3 },
+          "tailwindCode": "<ol class=\"flex items-center gap-3 px-3 py-1\">\n  <StepperItem state=\"done\" index={1} label=\"Account\" />\n  <Divider done />\n  <StepperItem state=\"done\" index={2} label=\"Project\" />\n  <Divider done />\n  <StepperItem state=\"focus\" index={3} label=\"Products\" />\n  <Divider />\n  <StepperItem state=\"default\" index={4} label=\"Quote\" />\n  <Divider />\n  <StepperItem state=\"default\" index={5} label=\"Submit\" />\n</ol>"
+        }
+      ],
+      "props": [
+        { "name": "steps", "type": "Array<{ label, state? }>", "default": "[]", "description": "Ordered list of step definitions" },
+        { "name": "current", "type": "number", "default": 0, "description": "1-indexed position of the focused step; steps before are Done, steps after are Default" },
+        { "name": "onStepClick", "type": "(index: number) => void", "default": "—", "description": "Fires when the user clicks a step circle or label" },
+        { "name": "errorAt", "type": "number", "default": "—", "description": "Optional step index that should render in the Error state" }
+      ],
+      "anatomy": ["Container — row with gap 12, padding 4 12, items center", "Stepper-item — row gap 12, circle + label", "Circle — 32×32, radius 9999, padding 4. Default: 1px gray-600 border + secondary-600 number. Focus: green-600 bg + green-50 number. Done: green-600 bg + RiCheckboxCircleLine icon. Error: red-600 bg + RiErrorWarningLine icon", "Label — Geist 14 Regular. Default: secondary-600. Focus: green-600. Done: gray-600 (muted). Error: gray-900", "Divider — horizontal line stroke 1px gray-200 between items; flips to green-600 between two Done items"],
+      "usage": {
+        "do": ["Use 2-5 steps — longer flows lose the progress signal", "Pair the stepper with a clear primary CTA (Continue / Submit) below the body", "Keep step labels under 14 characters; if longer, switch to a numbered list", "Mark steps as Done only when they cannot be re-edited; otherwise keep them clickable / current"],
+        "dont": ["Do not skip steps — every step in the flow must appear in the stepper", "Do not put forms or interactive widgets inside the stepper itself", "Do not use multiple Error states at the same time — surface the first failed step"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "5972:62242",
+      "name": "Toast",
+      "slug": "toast",
+      "description": "Transient feedback card that confirms an action or alerts the user — appears in a stack (top-right by default) and auto-dismisses. Four intents (success, error, information, warning) and two sizes (lg with title + description, sm with description only).",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8843-58117",
+      "category": "feedback",
+      "variants": [
+        {
+          "name": "Success lg",
+          "props": { "intent": "success", "size": "lg", "title": "Quote sent", "description": "Atrium Group will receive your quote within 5 minutes." },
+          "tailwindCode": "<div class=\"flex gap-3 p-5 rounded-xl bg-green-50 border border-green-700 w-[422px]\">\n  <CheckCircleIcon class=\"w-6 h-6 text-green-700 shrink-0\" />\n  <div class=\"flex-1 flex flex-col gap-2\">\n    <p class=\"text-sm font-semibold text-gray-900\">Quote sent</p>\n    <p class=\"text-xs text-gray-600\">Atrium Group will receive your quote within 5 minutes.</p>\n  </div>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        },
+        {
+          "name": "Success sm",
+          "props": { "intent": "success", "size": "sm", "description": "Quote sent successfully." },
+          "tailwindCode": "<div class=\"flex items-center gap-2 p-3 rounded-xl bg-green-50 border border-green-700 w-[390px]\">\n  <CheckCircleIcon class=\"w-6 h-6 text-green-700 shrink-0\" />\n  <p class=\"flex-1 text-sm text-gray-900\">Quote sent successfully.</p>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        },
+        {
+          "name": "Error lg",
+          "props": { "intent": "error", "size": "lg", "title": "Upload failed", "description": "The certificate file exceeds the 10MB limit. Compress it and try again." },
+          "tailwindCode": "<div class=\"flex gap-3 p-5 rounded-xl bg-red-50 border border-red-700 w-[422px]\">\n  <CloseCircleIcon class=\"w-6 h-6 text-red-700 shrink-0\" />\n  <div class=\"flex-1 flex flex-col gap-2\">\n    <p class=\"text-sm font-semibold text-gray-900\">Upload failed</p>\n    <p class=\"text-xs text-gray-600\">The certificate file exceeds the 10MB limit. Compress it and try again.</p>\n  </div>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        },
+        {
+          "name": "Error sm",
+          "props": { "intent": "error", "size": "sm", "description": "Upload failed. Try again." },
+          "tailwindCode": "<div class=\"flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-700 w-[390px]\">\n  <CloseCircleIcon class=\"w-6 h-6 text-red-700 shrink-0\" />\n  <p class=\"flex-1 text-sm text-gray-900\">Upload failed. Try again.</p>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        },
+        {
+          "name": "Information lg",
+          "props": { "intent": "info", "size": "lg", "title": "New order received", "description": "Order #4521 from Lakeshore is ready for review." },
+          "tailwindCode": "<div class=\"flex gap-3 p-5 rounded-xl bg-blue-50 border border-blue-700 w-[422px]\">\n  <InformationIcon class=\"w-6 h-6 text-blue-700 shrink-0\" />\n  <div class=\"flex-1 flex flex-col gap-2\">\n    <p class=\"text-sm font-semibold text-gray-900\">New order received</p>\n    <p class=\"text-xs text-gray-600\">Order #4521 from Lakeshore is ready for review.</p>\n  </div>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        },
+        {
+          "name": "Information sm",
+          "props": { "intent": "info", "size": "sm", "description": "Order #4521 received." },
+          "tailwindCode": "<div class=\"flex items-center gap-2 p-3 rounded-xl bg-blue-50 border border-blue-700 w-[390px]\">\n  <InformationIcon class=\"w-6 h-6 text-blue-700 shrink-0\" />\n  <p class=\"flex-1 text-sm text-gray-900\">Order #4521 received.</p>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        },
+        {
+          "name": "Warning lg",
+          "props": { "intent": "warning", "size": "lg", "title": "Certificate expires soon", "description": "Your ISO certificate expires on 2026-06-01. Upload a renewed copy to stay verified." },
+          "tailwindCode": "<div class=\"flex gap-3 p-5 rounded-xl bg-yellow-50 border border-yellow-700 w-[422px]\">\n  <WarningIcon class=\"w-6 h-6 text-yellow-700 shrink-0\" />\n  <div class=\"flex-1 flex flex-col gap-2\">\n    <p class=\"text-sm font-semibold text-gray-900\">Certificate expires soon</p>\n    <p class=\"text-xs text-gray-600\">Your ISO certificate expires on 2026-06-01. Upload a renewed copy to stay verified.</p>\n  </div>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        },
+        {
+          "name": "Warning sm",
+          "props": { "intent": "warning", "size": "sm", "description": "Certificate expires in 18 days." },
+          "tailwindCode": "<div class=\"flex items-center gap-2 p-3 rounded-xl bg-yellow-50 border border-yellow-700 w-[390px]\">\n  <WarningIcon class=\"w-6 h-6 text-yellow-700 shrink-0\" />\n  <p class=\"flex-1 text-sm text-gray-900\">Certificate expires in 18 days.</p>\n  <button class=\"shrink-0\"><CloseIcon class=\"w-4 h-4 text-gray-600\" /></button>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "intent", "type": "'success' | 'error' | 'info' | 'warning'", "default": "'success'", "description": "Visual + semantic role; drives bg, border color, and leading icon" },
+        { "name": "size", "type": "'lg' | 'sm'", "default": "'lg'", "description": "lg renders title + description on two lines; sm renders description only on a single centered line" },
+        { "name": "title", "type": "string", "default": "—", "description": "Headline. Required for size='lg', ignored for size='sm'" },
+        { "name": "description", "type": "string", "default": "—", "description": "Body copy. Required" },
+        { "name": "onDismiss", "type": "() => void", "default": "—", "description": "Fires when the user clicks the close icon" },
+        { "name": "duration", "type": "number", "default": "5000", "description": "Auto-dismiss timeout in milliseconds. Pass 0 to disable auto-dismiss" }
+      ],
+      "anatomy": ["Container — flex row, padding 20 (lg) / 12 (sm), gap 12 (lg) / 8 (sm), border 1px in intent-strong color, bg in intent-50, border-radius 12", "Leading icon — 24×24 in intent-strong color. Success: RiCheckboxCircleLine, Error: RiCloseCircleLine, Info: RiInformationLine, Warning: RiErrorWarningLine", "Text frame — column gap 8, fills available width. lg: Title (Geist 14 Semibold gray-900) + Description (Geist 12 Regular gray-600). sm: Description only (Geist 14 Regular gray-900)", "Close icon — 16×16 RiCloseLine ghost button on the right; gray-600 default, gray-900 on hover"],
+      "usage": {
+        "do": ["Stack toasts in the top-right corner with 8px gap between cards, newest on top", "Auto-dismiss after 5s for non-blocking confirmations; keep critical errors persistent until acknowledged", "Use size=sm for single-action confirmations (saved, copied, deleted); use size=lg when the user needs context"],
+        "dont": ["Do not use toasts for destructive confirmations — open a modal instead so the user must respond", "Do not surface validation errors as toasts; show them inline next to the offending field", "Do not stack more than 3 toasts at once — collapse older ones or batch them"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8700:52163",
+      "name": "Search bar",
+      "slug": "search-bar",
+      "description": "Compact text input used for free-text search — global app search (with ⌘K shortcut), navbar search, or embedded inside a dropdown to filter long option lists. Three sizes and three interaction states.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=9215-116862",
+      "category": "input",
+      "variants": [
+        {
+          "name": "md · Default",
+          "props": { "size": "md", "state": "default" },
+          "tailwindCode": "<div class=\"flex items-center gap-1 px-3 py-2 rounded-lg bg-gray-50 border border-gray-200\">\n  <SearchIcon class=\"w-4 h-4 text-gray-700 shrink-0\" />\n  <input class=\"flex-1 bg-transparent text-sm text-gray-900 placeholder:text-gray-500 outline-none\" placeholder=\"Search\" />\n</div>"
+        },
+        {
+          "name": "md · Hover",
+          "props": { "size": "md", "state": "hover" },
+          "tailwindCode": "<div class=\"flex items-center gap-1 px-3 py-2 rounded-lg bg-gray-200 border border-gray-300\">\n  <SearchIcon class=\"w-4 h-4 text-gray-700 shrink-0\" />\n  <input class=\"flex-1 bg-transparent text-sm text-gray-900 placeholder:text-gray-700 outline-none\" placeholder=\"Search\" />\n</div>"
+        },
+        {
+          "name": "md · Focus",
+          "props": { "size": "md", "state": "focus" },
+          "tailwindCode": "<div class=\"flex items-center gap-1 px-3 py-2 rounded-lg bg-background-2 border border-gray-700\">\n  <SearchIcon class=\"w-4 h-4 text-gray-700 shrink-0\" />\n  <input autoFocus class=\"flex-1 bg-transparent text-sm text-gray-900 outline-none\" placeholder=\"Search\" />\n</div>"
+        },
+        {
+          "name": "sm · Default",
+          "props": { "size": "sm", "state": "default" },
+          "tailwindCode": "<div class=\"flex items-center gap-1 px-2 py-1 rounded-lg bg-gray-50 border border-gray-200 h-7\">\n  <SearchIcon class=\"w-3.5 h-3.5 text-gray-700 shrink-0\" />\n  <input class=\"flex-1 bg-transparent text-xs text-gray-900 placeholder:text-gray-500 outline-none\" placeholder=\"Search\" />\n</div>"
+        },
+        {
+          "name": "lg · Default",
+          "props": { "size": "lg", "state": "default" },
+          "tailwindCode": "<div class=\"flex items-center gap-1 px-3 py-2 rounded-lg bg-background-2 border border-gray-200 h-11\">\n  <SearchIcon class=\"w-5 h-5 text-gray-700 shrink-0\" />\n  <input class=\"flex-1 bg-transparent text-base text-gray-900 placeholder:text-gray-500 outline-none\" placeholder=\"Search\" />\n</div>"
+        },
+        {
+          "name": "md · with ⌘K shortcut",
+          "props": { "size": "md", "shortcut": true },
+          "tailwindCode": "<div class=\"flex items-center gap-1 px-3 py-2 rounded-lg bg-gray-50 border border-gray-200\">\n  <SearchIcon class=\"w-4 h-4 text-gray-700 shrink-0\" />\n  <input class=\"flex-1 bg-transparent text-sm text-gray-900 placeholder:text-gray-500 outline-none\" placeholder=\"Search\" />\n  <kbd class=\"flex items-center gap-1 px-1 rounded text-xs font-medium text-gray-600 bg-gray-200\">\n    <CommandIcon class=\"w-3 h-3\" /> K\n  </kbd>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "size", "type": "'sm' | 'md' | 'lg'", "default": "'md'", "description": "Controls padding, icon size, and font size" },
+        { "name": "value", "type": "string", "default": "''", "description": "Controlled input value" },
+        { "name": "onChange", "type": "(value: string) => void", "default": "—", "description": "Fires on every keystroke" },
+        { "name": "placeholder", "type": "string", "default": "'Search'", "description": "Placeholder text shown when value is empty" },
+        { "name": "shortcut", "type": "boolean", "default": "false", "description": "When true, shows a ⌘K hint and registers a global cmd/ctrl+K listener that focuses the input" },
+        { "name": "shortcutKey", "type": "string", "default": "'K'", "description": "Letter shown next to the ⌘ glyph; the actual keybind matches case-insensitively" },
+        { "name": "onSubmit", "type": "(value: string) => void", "default": "—", "description": "Fires when the user presses Enter" }
+      ],
+      "anatomy": ["Container — flex row, gap 4, items center, rounded-lg, 1px border. Default: bg gray-50 (sm/md) or background-2 (lg), border gray-200. Hover: bg gray-200, border gray-300. Focus: bg background-2, border gray-700", "Leading icon — RiSearchLine, sm 14×14, md 16×16, lg 20×20, color gray-700", "Text input — fills available width, transparent bg, no outline. Font: sm Geist 12 Regular, md Geist 14 Regular, lg Geist 16 Regular. Placeholder gray-500 default / gray-700 hover; typed value gray-900", "Shortcut kbd (optional) — gray-200 chip on the right with ⌘ glyph + letter (Geist 14 Medium, gray-600), border-radius 4, padding 2"],
+      "usage": {
+        "do": ["Use the lg size for global / hero search; md for navbars and toolbars; sm only inside dropdowns or dense filter rows", "Enable shortcut on the primary search input of the app and document it in a tooltip — match the platform convention (⌘K on macOS, Ctrl+K elsewhere)", "Clear the value when the user navigates away or presses Escape", "Debounce onChange when wiring it to a remote query (≈200ms)"],
+        "dont": ["Do not require the user to click a Search button — fire the query on Enter or on debounced typing", "Do not duplicate the shortcut on multiple inputs in the same view — the user will hit the wrong field", "Do not use the search bar for filtered selects — pair it with a Dropdown component instead"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8987:101717",
+      "name": "Tooltip",
+      "slug": "tooltip",
+      "description": "Compact, transient label that surfaces additional context when the user hovers or focuses a trigger. Four placements (top, bottom, left, right) with an arrow pointing back to the trigger.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8987-101717",
+      "category": "overlay",
+      "variants": [
+        {
+          "name": "Top",
+          "props": { "side": "top" },
+          "tailwindCode": "<Tooltip content=\"Tooltip message\" side=\"top\">\n  <button>Hover me</button>\n</Tooltip>\n\n{/* Bubble + arrow rendered when open */}\n<span class=\"absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 flex flex-col items-center pointer-events-none\">\n  <span class=\"bg-[var(--color-gray-900)] text-[var(--color-gray-50)] text-[10px] leading-[1.2] p-2 rounded\">\n    Tooltip message\n  </span>\n  <span class=\"-mt-px w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-[var(--color-gray-900)]\" />\n</span>"
+        },
+        {
+          "name": "Bottom",
+          "props": { "side": "bottom" },
+          "tailwindCode": "<Tooltip content=\"Tooltip message\" side=\"bottom\">\n  <button>Hover me</button>\n</Tooltip>"
+        },
+        {
+          "name": "Left",
+          "props": { "side": "left" },
+          "tailwindCode": "<Tooltip content=\"Tooltip message\" side=\"left\">\n  <button>Hover me</button>\n</Tooltip>"
+        },
+        {
+          "name": "Right",
+          "props": { "side": "right" },
+          "tailwindCode": "<Tooltip content=\"Tooltip message\" side=\"right\">\n  <button>Hover me</button>\n</Tooltip>"
+        }
+      ],
+      "props": [
+        { "name": "content", "type": "ReactNode", "default": "—", "description": "Text or node rendered inside the tooltip bubble" },
+        { "name": "side", "type": "enum", "options": ["top", "bottom", "left", "right"], "default": "top", "description": "Placement of the tooltip relative to the trigger; the arrow always points back to the trigger" },
+        { "name": "delay", "type": "number", "default": 200, "description": "Milliseconds before the tooltip appears on hover or focus" },
+        { "name": "open", "type": "boolean", "default": "—", "description": "Forces the tooltip open (documentation / testing). When undefined, the tooltip responds to real hover and focus" },
+        { "name": "children", "type": "ReactElement", "default": "—", "description": "Single trigger element. Mouse-enter / leave and focus / blur are wired automatically" }
+      ],
+      "anatomy": ["Trigger (the wrapped child)", "Bubble — bg gray-900 (#171717), text gray-50 (#F2F2F2), Geist 10 Regular, padding 8, radius 4", "Arrow — 12×8 triangle (8×12 for left/right) in the same gray-900, attached to the side closest to the trigger with a -1px overlap"],
+      "usage": {
+        "do": ["Keep messages short — under 60 characters fits comfortably on a single line", "Use Tooltip for non-essential context (an icon's purpose, a keyboard shortcut)", "Provide an aria-label or accessible name on the trigger so screen readers know what is being described", "Pick the side that keeps the bubble within the viewport — fall back to a smaller placement if there is no room"],
+        "dont": ["Do not put essential information inside a tooltip — it must be revealable some other way", "Do not put interactive elements (links, buttons) inside the bubble — tooltips disappear on blur", "Do not show tooltips on tap-only touch surfaces — they are mouse / keyboard primarily", "Do not stack tooltips next to each other — pick one anchor"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "4464:55036",
+      "name": "Modal",
+      "slug": "modal",
+      "description": "Dialog overlay for focused interactions. Two layouts from Figma — Default (header + footer with split buttons) and Share (single section with social actions + URL). Default adapts to six intents (Confirmation, Success, Warning, Danger, Info, Share) through icon + button styling.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=4464-55036",
+      "category": "overlay",
+      "variants": [
+        {
+          "name": "Confirmation",
+          "props": { "intent": "confirmation", "icon": false, "leftButton": "Cancel", "rightButton": "Allow" },
+          "tailwindCode": "<div class=\"fixed inset-0 flex items-center justify-center bg-black/40\">\n  <div class=\"w-[400px] flex flex-col rounded-xl bg-white shadow-[10px_10px_30px_rgba(0,0,0,0.15)]\">\n    <div class=\"flex flex-col gap-6 pt-10 px-8 pb-6 bg-white border border-[var(--color-gray-200)] rounded-t-xl\">\n      <h2 class=\"text-2xl font-semibold text-[var(--color-gray-900)]\">Modal title</h2>\n      <p class=\"text-base text-[var(--color-gray-700)]\">Lorem ipsum dolor sit amet consectetur. Sed mollis odio eget risus.</p>\n      <span class=\"text-xs text-[var(--color-secondary-600)]\">Helper text</span>\n    </div>\n    <div class=\"flex justify-between p-3 bg-[var(--color-background-2)] border-x border-b border-[var(--color-gray-200)] rounded-b-xl\">\n      <button class=\"px-3 py-3 h-10 rounded-lg border border-[var(--color-secondary-300)] text-sm font-medium text-[var(--color-secondary-600)]\">Cancel</button>\n      <button class=\"px-3 py-3 h-10 rounded-lg border border-[var(--color-secondary-300)] text-sm font-medium text-[var(--color-secondary-600)]\">Allow</button>\n    </div>\n  </div>\n</div>"
+        },
+        {
+          "name": "Success",
+          "props": { "intent": "success", "icon": true, "iconName": "check-double-line", "rightButton": "OK" },
+          "tailwindCode": "<div class=\"w-[400px] flex flex-col rounded-xl bg-white shadow-[10px_10px_30px_rgba(0,0,0,0.15)]\">\n  <div class=\"flex flex-col gap-6 pt-10 px-8 pb-6 bg-white border border-[var(--color-gray-200)] rounded-t-xl\">\n    <div class=\"flex items-start gap-6\">\n      <span class=\"inline-flex items-center justify-center p-3 rounded-2xl bg-[var(--color-green-600)] shadow-[0_4px_30px_rgba(75,225,150,1)]\">\n        <RiCheckDoubleLine size={24} class=\"text-white\" />\n      </span>\n      <h2 class=\"flex-1 text-2xl font-semibold text-[var(--color-gray-900)]\">Quote sent</h2>\n    </div>\n    <p class=\"text-base text-[var(--color-gray-700)]\">Your quote was successfully sent to the distributor. They will get back to you shortly.</p>\n  </div>\n  <div class=\"flex justify-end p-3 bg-[var(--color-background-2)] border-x border-b border-[var(--color-gray-200)] rounded-b-xl\">\n    <button class=\"px-3 py-3 h-10 rounded-lg bg-[var(--color-green-600)] text-sm font-medium text-white\">OK</button>\n  </div>\n</div>"
+        },
+        {
+          "name": "Warning",
+          "props": { "intent": "warning", "icon": true, "iconName": "alert-line", "leftButton": "Cancel", "rightButton": "Continue" },
+          "tailwindCode": "<div class=\"w-[400px] flex flex-col rounded-xl bg-white shadow-[10px_10px_30px_rgba(0,0,0,0.15)]\">\n  <div class=\"flex flex-col gap-6 pt-10 px-8 pb-6 bg-white border border-[var(--color-gray-200)] rounded-t-xl\">\n    <div class=\"flex items-start gap-6\">\n      <span class=\"inline-flex items-center justify-center p-3 rounded-2xl bg-[var(--color-yellow-500)] shadow-[0_4px_30px_rgba(255,167,0,1)]\">\n        <RiAlertLine size={24} class=\"text-white\" />\n      </span>\n      <h2 class=\"flex-1 text-2xl font-semibold text-[var(--color-gray-900)]\">Unsaved changes</h2>\n    </div>\n    <p class=\"text-base text-[var(--color-gray-700)]\">If you leave this page, your unsaved changes will be lost. Continue anyway?</p>\n  </div>\n  <div class=\"flex justify-between p-3 bg-[var(--color-background-2)] border-x border-b border-[var(--color-gray-200)] rounded-b-xl\">\n    <button class=\"px-3 py-3 h-10 rounded-lg border border-[var(--color-secondary-300)] text-sm font-medium text-[var(--color-secondary-600)]\">Cancel</button>\n    <button class=\"px-3 py-3 h-10 rounded-lg bg-[var(--color-yellow-500)] text-sm font-medium text-white\">Continue</button>\n  </div>\n</div>"
+        },
+        {
+          "name": "Danger",
+          "props": { "intent": "danger", "icon": true, "iconName": "delete-bin-7-line", "leftButton": "Cancel", "rightButton": "Delete" },
+          "tailwindCode": "<div class=\"w-[400px] flex flex-col rounded-xl bg-white shadow-[10px_10px_30px_rgba(0,0,0,0.15)]\">\n  <div class=\"flex flex-col gap-6 pt-10 px-8 pb-6 bg-white border border-[var(--color-gray-200)] rounded-t-xl\">\n    <div class=\"flex items-start gap-6\">\n      <span class=\"inline-flex items-center justify-center p-3 rounded-2xl bg-[var(--color-red-600)] shadow-[0_4px_30px_rgba(252,0,54,0.7)]\">\n        <RiDeleteBin7Line size={24} class=\"text-white\" />\n      </span>\n      <h2 class=\"flex-1 text-2xl font-semibold text-[var(--color-gray-900)]\">Delete quote</h2>\n    </div>\n    <p class=\"text-base text-[var(--color-gray-700)]\">This action cannot be undone. The quote and all related documents will be removed.</p>\n  </div>\n  <div class=\"flex justify-between p-3 bg-[var(--color-background-2)] border-x border-b border-[var(--color-gray-200)] rounded-b-xl\">\n    <button class=\"px-3 py-3 h-10 rounded-lg border border-[var(--color-secondary-300)] text-sm font-medium text-[var(--color-secondary-600)]\">Cancel</button>\n    <button class=\"px-3 py-3 h-10 rounded-lg bg-[var(--color-red-600)] text-sm font-medium text-white\">Delete</button>\n  </div>\n</div>"
+        },
+        {
+          "name": "Info",
+          "props": { "intent": "info", "icon": true, "iconName": "information-line", "rightButton": "Got it" },
+          "tailwindCode": "<div class=\"w-[400px] flex flex-col rounded-xl bg-white shadow-[10px_10px_30px_rgba(0,0,0,0.15)]\">\n  <div class=\"flex flex-col gap-6 pt-10 px-8 pb-6 bg-white border border-[var(--color-gray-200)] rounded-t-xl\">\n    <div class=\"flex items-start gap-6\">\n      <span class=\"inline-flex items-center justify-center p-3 rounded-2xl bg-[var(--color-info-500)] shadow-[0_4px_30px_rgba(51,187,255,0.7)]\">\n        <RiInformationLine size={24} class=\"text-white\" />\n      </span>\n      <h2 class=\"flex-1 text-2xl font-semibold text-[var(--color-gray-900)]\">New feature</h2>\n    </div>\n    <p class=\"text-base text-[var(--color-gray-700)]\">Distributors can now react with comments directly on the quote PDF. Look for the speech bubble icon.</p>\n  </div>\n  <div class=\"flex justify-end p-3 bg-[var(--color-background-2)] border-x border-b border-[var(--color-gray-200)] rounded-b-xl\">\n    <button class=\"px-3 py-3 h-10 rounded-lg bg-[var(--color-info-500)] text-sm font-medium text-white\">Got it</button>\n  </div>\n</div>"
+        },
+        {
+          "name": "Share",
+          "props": { "intent": "share", "url": "www.greenspec.nl/hardware/GS0007" },
+          "tailwindCode": "<div class=\"w-[400px] flex flex-col items-center gap-7 pt-9 px-8 pb-7 rounded-xl bg-white border border-[var(--color-gray-200)] shadow-[10px_10px_30px_rgba(0,0,0,0.15)]\">\n  <div class=\"flex items-center justify-between w-full\">\n    <h2 class=\"text-2xl font-semibold text-[var(--color-gray-900)]\">Share this quote</h2>\n    <button class=\"text-[var(--color-gray-400)]\"><RiCloseLine size={20} /></button>\n  </div>\n  <div class=\"flex gap-6\">\n    <a href=\"#\" class=\"flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--color-blue-50)] text-[var(--color-blue-600)]\"><RiLinkedinFill size={24} /></a>\n    <a href=\"#\" class=\"flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--color-gray-100)] text-[var(--color-gray-700)]\"><RiSendPlaneFill size={24} /></a>\n    <a href=\"#\" class=\"flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--color-gray-100)] text-[var(--color-gray-700)]\"><RiLink size={24} /></a>\n  </div>\n  <div class=\"w-full flex items-center gap-2 p-3 rounded-lg bg-[var(--color-gray-50)] border border-[var(--color-gray-200)]\">\n    <RiLink size={18} class=\"text-[var(--color-gray-700)]\" />\n    <span class=\"flex-1 text-sm text-[var(--color-gray-600)] truncate\">www.greenspec.nl/hardware/GS0007</span>\n    <button class=\"text-[var(--color-gray-700)] hover:text-[var(--color-green-600)]\"><RiFileCopyLine size={16} /></button>\n  </div>\n</div>"
+        }
+      ],
+      "props": [
+        { "name": "intent", "type": "enum", "options": ["confirmation", "success", "warning", "danger", "info", "share"], "default": "confirmation", "description": "Use-case intent that drives icon, button styling, and primary colour" },
+        { "name": "open", "type": "boolean", "default": false, "description": "Visibility state. When true, the overlay + modal are mounted" },
+        { "name": "title", "type": "string", "default": "Modal title", "description": "Heading rendered next to the intent icon" },
+        { "name": "description", "type": "string", "default": "—", "description": "Body copy describing the action or context" },
+        { "name": "helperText", "type": "string", "default": "—", "description": "Optional helper line under the description (Confirmation only)" },
+        { "name": "icon", "type": "boolean", "default": false, "description": "Show the intent icon container. Auto-true for Success / Warning / Danger / Info" },
+        { "name": "leftButton", "type": "string", "default": "—", "description": "Optional secondary button label (rendered Outlined Secondary)" },
+        { "name": "rightButton", "type": "string", "default": "—", "description": "Primary button label (filled with intent colour)" },
+        { "name": "onClose", "type": "() => void", "default": "—", "description": "Fires when the user clicks the overlay, the close X, or presses Esc" },
+        { "name": "onConfirm", "type": "() => void", "default": "—", "description": "Fires when the primary button is clicked" }
+      ],
+      "anatomy": ["Overlay (black/40)", "Container (400px, radius 12px, shadow 10×10×30 rgba 0.15)", "Header section (Confirmation/Success/Warning/Danger/Info only): bg white, border gray-200, radius top 12, padding 40/32/24, gap 24", "Icon container (when icon=true): 48×48, radius 16, intent-coloured background with intent glow shadow", "Title (Geist 24 Semibold) + Description (Geist 16 Regular gray-700) + Helper (Geist 12 Regular secondary-600)", "Footer section: bg background-2, border gray-200, radius bottom 12, padding 12. One button → justified end. Two buttons → space-between", "Share variant: single section, radius 12 all corners, padding 36/32/28, gap 30, centered. Title + close X, social icons (64×64), URL display"],
+      "usage": {
+        "do": ["Pick the intent that matches the action's semantic — Success after a positive action, Warning for reversible risks, Danger for destructive operations, Info for educational announcements", "Always provide a way to dismiss (Cancel button + overlay click + Esc key)", "Keep the title short (2–4 words) and let the description explain the action", "Pair Danger intent with destructive verbs (Delete, Remove, Discard)", "Use the Share variant for surface-specific share flows; do not generalise it"],
+        "dont": ["Do not use Danger styling for non-destructive operations", "Do not stack modals — close the current one before opening another", "Do not use the modal for non-blocking notifications — prefer Alert / Toast", "Do not change the radius (12px) or the shadow values", "Do not place forms longer than 6 fields inside a modal — use a side panel or dedicated page instead"]
+      },
+      "status": "stable"
+    },
+    {
+      "id": "8930:10588",
+      "name": "Status Badge",
+      "slug": "status-badge",
+      "description": "Compact pill that communicates the current state of an item — quote progress, project stage, account status.",
+      "figmaUrl": "https://www.figma.com/design/7jKW4S7j1hX8M3pFbrZLWv?node-id=8930-10588",
+      "category": "data-display",
+      "variants": [
+        {
+          "name": "Success",
+          "props": { "variant": "success" },
+          "tailwindCode": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-[var(--color-green-50)] text-[var(--color-green-700)]\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-[var(--color-green-600)]\"></span>\n  Approved\n</span>"
+        },
+        {
+          "name": "Pending",
+          "props": { "variant": "pending" },
+          "tailwindCode": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-[var(--color-yellow-50)] text-[var(--color-yellow-800)]\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-[var(--color-yellow-500)]\"></span>\n  Pending\n</span>"
+        },
+        {
+          "name": "Danger",
+          "props": { "variant": "danger" },
+          "tailwindCode": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-[var(--color-red-50)] text-[var(--color-red-700)]\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-[var(--color-red-600)]\"></span>\n  Rejected\n</span>"
+        },
+        {
+          "name": "Neutral",
+          "props": { "variant": "neutral" },
+          "tailwindCode": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-[var(--color-gray-100)] text-[var(--color-gray-700)]\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-[var(--color-gray-500)]\"></span>\n  Draft\n</span>"
+        }
+      ],
+      "props": [
+        { "name": "variant", "type": "enum", "options": ["success", "pending", "danger", "neutral", "info"], "default": "neutral", "description": "Semantic meaning" }
+      ],
+      "anatomy": ["Dot indicator", "Label"],
+      "usage": {
+        "do": ["Keep labels under 16 characters", "Use a consistent vocabulary across screens"],
+        "dont": ["Do not embed actions inside a badge — it is a static signal"]
+      },
+      "status": "stable"
+    }
+  ]
+}
